@@ -53,6 +53,9 @@
 	--ab-container: 1240px;
 	--ab-narrow: 780px;
 	--ab-gutter: clamp(16px, 4vw, 32px);
+	/* فاصله یکسان بین بخش‌های صفحه اصلی و فاصله محتوا از سربرگ */
+	--ab-section-gap: clamp(2.5rem, 1.75rem + 2.5vw, 4rem);
+	--ab-page-top: clamp(1rem, .5rem + 1.5vw, 1.75rem);
 	--ab-header-h: 72px;
 	--ab-focus: 0 0 0 3px var(--ab-surface), 0 0 0 6px var(--ab-petrol);
 	--ab-ease: cubic-bezier(.2, .7, .2, 1);
@@ -337,7 +340,16 @@ input[type="submit"]:hover, .wp-element-button:hover,
 }
 .ab-has-sticky-header .ab-header { position: sticky; top: 0; }
 .admin-bar.ab-has-sticky-header .ab-header { top: 32px; }
-@media (max-width: 782px) { .admin-bar.ab-has-sticky-header .ab-header { top: 0; } }
+@media (max-width: 782px) { .admin-bar.ab-has-sticky-header .ab-header { top: 46px; } }
+@media (max-width: 600px) {
+	.admin-bar.ab-has-sticky-header .ab-header { top: 0; }
+	/* body برای پس‌زمینه position دارد؛ نوار مدیریت (absolute در موبایل) باید همچنان بالای صفحه بماند، نه روی سربرگ */
+	body.admin-bar #wpadminbar { top: calc(-1 * var(--wp-admin--admin-bar--height, 46px)); }
+}
+/* فرم فراموشی و بازنشانی گذرواژه بیش از حد پهن نشود */
+.woocommerce form.lost_reset_password { max-width: 40rem; }
+.woocommerce form.lost_reset_password .form-row-first,
+.woocommerce form.lost_reset_password .form-row-last { float: none; width: 100%; }
 
 .ab-header__bar {
 	display: flex;
@@ -670,11 +682,26 @@ input[type="submit"]:hover, .wp-element-button:hover,
 .ab-oos p:last-child { margin: 0; }
 
 /* ۸) بخش‌های صفحه اصلی --------------------------------------------------- */
-.ab-home > * + *, .ab-home .arabook-products-section, .ab-home .arabook-categories { margin-top: 3rem; }
-.arabook-products-section, .arabook-categories { margin-block: 1rem 2.5rem; }
+/* هر بخش فقط فاصله پایین دارد تا فاصله‌ها جمع یا حذف نشوند؛ در صفحه اصلی معمولی و المنتور یکسان */
+.arabook-banners,
+.arabook-products-section,
+.arabook-categories,
+.arabook-intro-section,
+.arabook-contact-section,
+.ab-home > .arabook-admin-hint,
+.elementor-widget-container > .arabook-admin-hint { margin-block: 0 var(--ab-section-gap); }
+/* صفحه اصلی معمولی، و صفحه المنتوری با قالب پیش‌فرض یا «تمام‌عرض المنتور» (که <main> ندارد) */
+.ab-home,
+.ab-elementor-main,
+.ab-elementor-page .site-content > .elementor { padding-block: var(--ab-page-top) 0; }
+.ab-elementor-main > .elementor { padding-top: 0; }
+.ab-home > :last-child,
+.ab-elementor-page .elementor > .elementor-top-section:last-child .elementor-widget-container > :last-child,
+.ab-elementor-page .elementor > .elementor-section.arabook-intro-section:last-child,
+.ab-elementor-page .elementor > .elementor-section.arabook-contact-section:last-child { margin-bottom: 0; }
 
 /* بنرها: صحنه برداری + کادر شیشه‌ای تیره */
-.arabook-banners { display: grid; gap: 1.25rem; margin-block: 1.25rem; }
+.arabook-banners { display: grid; gap: 1.25rem; }
 @media (min-width: 768px) { .arabook-banners--count-2 { grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); } }
 .arabook-banner {
 	position: relative;
@@ -760,7 +787,7 @@ input[type="submit"]:hover, .wp-element-button:hover,
 	padding: 0;
 }
 @media (min-width: 640px) { .arabook-categories__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-@media (min-width: 1024px) { .arabook-categories__grid { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+@media (min-width: 1024px) { .arabook-categories__grid { grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); } }
 .arabook-categories__link {
 	display: flex;
 	flex-direction: column;
@@ -795,7 +822,6 @@ input[type="submit"]:hover, .wp-element-button:hover,
 .arabook-categories__count { font-size: .8rem; color: var(--ab-ink-soft); }
 
 .arabook-intro-section, .arabook-contact-section {
-	margin-block: 3rem;
 	padding: clamp(1.5rem, 4vw, 3rem);
 }
 
@@ -1162,7 +1188,24 @@ input[type="submit"]:hover, .wp-element-button:hover,
 .woocommerce-MyAccount-navigation li.is-active a { background: var(--ab-night); color: var(--ab-surface); font-weight: 600; }
 .woocommerce-account .u-columns.col2-set { display: grid; gap: 2rem; }
 @media (min-width: 900px) { .woocommerce-account .u-columns.col2-set { grid-template-columns: 1fr 1fr; } }
-.woocommerce-account .u-columns .u-column1, .woocommerce-account .u-columns .u-column2 { float: none; width: auto; }
+.woocommerce-account .u-columns .u-column1, .woocommerce-account .u-columns .u-column2 { float: none !important; width: auto !important; display: flex; flex-direction: column; }
+/* دو کادر ورود و عضویت هم‌قد */
+.woocommerce-account .u-columns .u-column1 > form, .woocommerce-account .u-columns .u-column2 > form { flex: 1; margin: 0; }
+.woocommerce-account .u-columns h2 { margin: 0 0 .85rem; font-size: 1.35rem; }
+/* ردیف «مرا به خاطر بسپار» و دکمه ورود: هم‌تراز، چک‌باکس در راست و دکمه در چپ */
+.woocommerce form.login .form-row:has(.woocommerce-form-login__submit) { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem 1rem; }
+.woocommerce form.login .form-row:has(.woocommerce-form-login__submit)::before,
+.woocommerce form.login .form-row:has(.woocommerce-form-login__submit)::after { content: none; display: none; }
+.woocommerce form.login .woocommerce-form-login__rememberme { display: inline-flex; align-items: center; gap: .5rem; margin: 0; }
+.woocommerce form.login .woocommerce-form-login__rememberme input { margin: 0; }
+.woocommerce form.login .woocommerce-form-login__submit { order: 2; margin: 0; }
+/* جای خالی اعلان‌ها در چیدمان grid فاصله اضافه نسازد */
+.woocommerce-notices-wrapper:empty { display: none; }
+/* clearfix ووکامرس (::before/::after) در چیدمان grid/flex یک خانه خالی می‌گیرد و ستون‌ها را پله‌ای می‌کند */
+.woocommerce-account .u-columns.col2-set::before, .woocommerce-account .u-columns.col2-set::after,
+.woocommerce-account .woocommerce::before, .woocommerce-account .woocommerce::after,
+.woocommerce div.product form.cart::before, .woocommerce div.product form.cart::after,
+.woocommerce div.product .woocommerce-tabs ul.tabs::after { content: none; display: none !important; }
 .woocommerce form.login, .woocommerce form.register, .woocommerce form.lost_reset_password, .woocommerce form.checkout_coupon {
 	margin: 0;
 	padding: clamp(1.25rem, 3vw, 2rem);
@@ -1205,16 +1248,22 @@ input[type="submit"]:hover, .wp-element-button:hover,
 .woocommerce-cart .return-to-shop { text-align: center; }
 
 /* ۱۱) المنتور ---------------------------------------------------------- */
-.ab-elementor-page .site-main { padding: 0; }
-.elementor-widget-arabook-banners .arabook-banners { margin-block: 0; }
-/* بخش‌های المنتور هم‌عرض نوار سربرگ، با فاصله از لبه در صفحه‌های باریک */
-@media (max-width: 1320px) {
-	.ab-elementor-page .elementor-section.elementor-section-boxed > .elementor-container { padding-inline: var(--ab-gutter); }
+.ab-elementor-page .site-main { padding-inline: 0; }
+/* بخش‌های جعبه‌ای المنتور دقیقاً هم‌لبه نوار سربرگ و پانوشت (عرض ظرف قالب + فاصله از لبه) */
+.ab-elementor-page .elementor .elementor-section.elementor-section-boxed:not(.arabook-intro-section):not(.arabook-contact-section) > .elementor-container {
+	max-width: calc(var(--ab-container) + 2 * var(--ab-gutter));
+	padding-inline: var(--ab-gutter);
 }
-.elementor-section.arabook-intro-section, .elementor-section.arabook-contact-section {
-	max-width: calc(var(--ab-container) - 0px);
+/* پنل‌های معرفی و تماس خودشان قاب دارند: هم‌عرض محتوا، بدون فاصله داخلی اضافه */
+.ab-elementor-page .elementor .elementor-section.arabook-intro-section,
+.ab-elementor-page .elementor .elementor-section.arabook-contact-section {
+	width: calc(100% - 2 * var(--ab-gutter));
+	max-width: var(--ab-container);
 	margin-inline: auto;
 }
+.ab-elementor-page .elementor .elementor-section.arabook-intro-section > .elementor-container,
+.ab-elementor-page .elementor .elementor-section.arabook-contact-section > .elementor-container { max-width: none; padding-inline: 0; }
+.ab-footer .arabook-admin-hint { margin: 0; }
 .elementor-widget-arabook-social .arabook-social, .elementor-widget-arabook-enamad .arabook-trust-badge { margin-top: 1rem; }
 
 /* دیدگاه‌ها */
