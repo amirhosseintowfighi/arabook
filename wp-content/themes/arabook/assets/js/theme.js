@@ -160,6 +160,61 @@
 		} ).observe( sentinel );
 	}
 
+	// زبانه‌های ورود/عضویت در صفحه حساب کاربری.
+	document.querySelectorAll( '[data-ab-tabs]' ).forEach( function ( card ) {
+		var tablist = card.querySelector( '[role="tablist"]' );
+		if ( ! tablist ) {
+			return;
+		}
+		var tabs = Array.prototype.slice.call( tablist.querySelectorAll( '[role="tab"]' ) );
+		var panels = card.querySelectorAll( '[data-ab-panel]' );
+		var select = function ( name, focus ) {
+			tabs.forEach( function ( tab ) {
+				var on = tab.getAttribute( 'data-ab-tab' ) === name;
+				tab.setAttribute( 'aria-selected', on ? 'true' : 'false' );
+				tab.tabIndex = on ? 0 : -1;
+				if ( on && focus ) {
+					tab.focus();
+				}
+			} );
+			panels.forEach( function ( panel ) {
+				panel.hidden = panel.getAttribute( 'data-ab-panel' ) !== name;
+			} );
+			card.setAttribute( 'data-ab-tabs', name );
+		};
+		tablist.hidden = false;
+		card.classList.add( 'has-tabs' );
+		select( card.getAttribute( 'data-ab-tabs' ) || 'login', false );
+
+		card.addEventListener( 'click', function ( e ) {
+			var trigger = e.target.closest( '[data-ab-tab]' );
+			if ( trigger && card.contains( trigger ) ) {
+				var name = trigger.getAttribute( 'data-ab-tab' );
+				select( name, ! trigger.matches( '[role="tab"]' ) );
+				if ( ! trigger.matches( '[role="tab"]' ) ) {
+					var first = card.querySelector( '[data-ab-panel="' + name + '"] input:not([type="hidden"])' );
+					if ( first ) {
+						first.focus();
+					}
+				}
+			}
+		} );
+		tablist.addEventListener( 'keydown', function ( e ) {
+			var i = tabs.indexOf( document.activeElement );
+			if ( -1 === i ) {
+				return;
+			}
+			// در راست‌به‌چپ، فلش چپ به زبانه بعدی می‌رود.
+			var step = { ArrowLeft: 1, ArrowRight: -1, Home: -i, End: tabs.length - 1 - i }[ e.key ];
+			if ( undefined === step ) {
+				return;
+			}
+			e.preventDefault();
+			var next = tabs[ ( i + step + tabs.length ) % tabs.length ];
+			select( next.getAttribute( 'data-ab-tab' ), true );
+		} );
+	} );
+
 	syncStaticDrawers();
 	window.matchMedia( '(min-width: 1024px)' ).addEventListener( 'change', syncStaticDrawers );
 }() );

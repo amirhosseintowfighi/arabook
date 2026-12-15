@@ -36,6 +36,7 @@ function arabook_default_settings() {
 		'audio_unavailable_note'   => 'این کتاب صوتی به‌زودی برای فروش عرضه می‌شود.',
 		// عمومی.
 		'persian_digits'           => 1,
+		'classic_cart_checkout'    => 1,
 		'restrict_rest_users'      => 1,
 		'delete_data_on_uninstall' => 0,
 	);

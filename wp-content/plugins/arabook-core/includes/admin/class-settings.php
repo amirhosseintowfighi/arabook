@@ -118,6 +118,7 @@ class Settings {
 				'title'  => __( 'عمومی', 'arabook-core' ),
 				'fields' => array(
 					'persian_digits'           => array( 'label' => __( 'نمایش قیمت‌ها و اعداد با ارقام فارسی', 'arabook-core' ), 'type' => 'checkbox' ),
+					'classic_cart_checkout'    => array( 'label' => __( 'نمایش سبد خرید و تسویه‌حساب به شکل کلاسیک (پیشنهادی؛ اعتبارسنجی تلفن و کدپستی ایران و طراحی قالب فقط در این حالت کامل کار می‌کند)', 'arabook-core' ), 'type' => 'checkbox' ),
 					'restrict_rest_users'      => array( 'label' => __( 'پنهان کردن فهرست کاربران در REST API و نقشه سایت', 'arabook-core' ), 'type' => 'checkbox' ),
 					'delete_data_on_uninstall' => array( 'label' => __( 'حذف تنظیمات آرابوک هنگام پاک‌کردن افزونه (محصولات و سفارش‌ها هرگز حذف نمی‌شوند)', 'arabook-core' ), 'type' => 'checkbox' ),
 				),
