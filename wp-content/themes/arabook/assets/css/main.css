@@ -324,7 +324,7 @@ input[type="submit"]:hover, .wp-element-button:hover,
 }
 
 /* خرده‌نان */
-.ab-breadcrumb-wrap { padding-top: 1rem; }
+.ab-breadcrumb-wrap { padding-top: 0; }
 .ab-breadcrumb { font-size: .875rem; color: var(--ab-ink-soft); }
 .ab-breadcrumb__list { list-style: none; display: flex; flex-wrap: wrap; gap: .25rem; margin: 0; padding: 0; }
 .ab-breadcrumb__item:not(:last-child)::after { content: "‹"; margin-inline: .5rem; color: var(--ab-line-strong); }
@@ -337,6 +337,8 @@ input[type="submit"]:hover, .wp-element-button:hover,
 	position: relative;
 	z-index: 50;
 	padding-top: 12px;
+	/* فاصله زیر سربرگ همیشه از خود سربرگ می‌آید، مستقل از ساختار صفحه (المنتور، برگه، ووکامرس) */
+	margin-bottom: var(--ab-page-top);
 }
 .ab-has-sticky-header .ab-header { position: sticky; top: 0; }
 .admin-bar.ab-has-sticky-header .ab-header { top: 32px; }
@@ -690,11 +692,10 @@ input[type="submit"]:hover, .wp-element-button:hover,
 .arabook-contact-section,
 .ab-home > .arabook-admin-hint,
 .elementor-widget-container > .arabook-admin-hint { margin-block: 0 var(--ab-section-gap); }
-/* صفحه اصلی معمولی، و صفحه المنتوری با قالب پیش‌فرض یا «تمام‌عرض المنتور» (که <main> ندارد) */
+/* صفحه اصلی معمولی و صفحه المنتوری: فاصله بالا را سربرگ می‌دهد؛ اینجا فقط پایین صفر می‌شود */
 .ab-home,
 .ab-elementor-main,
-.ab-elementor-page .site-content > .elementor { padding-block: var(--ab-page-top) 0; }
-.ab-elementor-main > .elementor { padding-top: 0; }
+.ab-elementor-page .site-content > .elementor { padding-block: 0; }
 .ab-home > :last-child,
 .ab-elementor-page .elementor > .elementor-top-section:last-child .elementor-widget-container > :last-child,
 .ab-elementor-page .elementor > .elementor-section.arabook-intro-section:last-child,
@@ -1289,6 +1290,45 @@ input[type="submit"]:hover, .wp-element-button:hover,
 .ab-elementor-page .elementor .elementor-section.arabook-intro-section > .elementor-container,
 .ab-elementor-page .elementor .elementor-section.arabook-contact-section > .elementor-container { max-width: none; padding-inline: 0; }
 .ab-footer .arabook-admin-hint { margin: 0; }
+/* ظرف‌های Flexbox المنتور (e-con): همان عرض و فاصله از لبه بخش‌ها */
+.ab-elementor-page .elementor > .e-con {
+	--content-width: var(--ab-container);
+	--padding-left: var(--ab-gutter);
+	--padding-right: var(--ab-gutter);
+	--padding-top: 0px;
+	--padding-bottom: 0px;
+}
+.ab-elementor-page .elementor > .e-con.e-con-full { --width: min(100%, calc(var(--ab-container) + 2 * var(--ab-gutter))); margin-inline: auto; }
+/* پنل‌های معرفی و تماس به‌صورت ظرف: هم‌عرض محتوا، با فاصله داخلی، گوشه و تصویر پنل، و فاصله یکسان بین بخش‌ها */
+.ab-elementor-page .elementor > .e-con.arabook-intro-section,
+.ab-elementor-page .elementor > .e-con.arabook-contact-section {
+	--content-width: 100%;
+	--width: calc(100% - 2 * var(--ab-gutter));
+	--padding-top: 0px; --padding-bottom: 0px; --padding-left: 0px; --padding-right: 0px;
+	--padding-block-start: 0px; --padding-block-end: 0px; --padding-inline-start: 0px; --padding-inline-end: 0px;
+	--border-radius: var(--ab-radius);
+	--min-height: 0px;
+	width: calc(100% - 2 * var(--ab-gutter));
+	max-width: var(--ab-container);
+	margin: 0 auto var(--ab-section-gap);
+	padding: clamp(1.5rem, 4vw, 3rem);
+	border-radius: var(--ab-radius);
+}
+.ab-elementor-page .elementor > .e-con.arabook-intro-section:last-child,
+.ab-elementor-page .elementor > .e-con.arabook-contact-section:last-child { margin-bottom: 0; }
+@media (min-width: 900px) {
+	.ab-elementor-page .elementor > .e-con.arabook-intro-section,
+	.ab-elementor-page .elementor > .e-con.arabook-contact-section {
+		padding-inline-end: calc(220px + 5rem);
+		background-image: url("../images/constellation-book.svg");
+		background-repeat: no-repeat;
+		background-position: left 3rem center;
+		background-size: 220px auto;
+	}
+}
+
+.ab-elementor-page .elementor > .e-con:last-child .elementor-widget-container > :last-child,
+.ab-elementor-page .elementor > .e-con:last-child .elementor-widget > :last-child { margin-bottom: 0; }
 .elementor-widget-arabook-social .arabook-social, .elementor-widget-arabook-enamad .arabook-trust-badge { margin-top: 1rem; }
 
 /* دیدگاه‌ها */
