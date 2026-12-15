@@ -10,7 +10,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'ARABOOK_THEME_VERSION', '1.1.0' );
+define( 'ARABOOK_THEME_VERSION', '1.2.0' );
 define( 'ARABOOK_THEME_DIR', get_template_directory() );
 define( 'ARABOOK_THEME_URI', get_template_directory_uri() );
 

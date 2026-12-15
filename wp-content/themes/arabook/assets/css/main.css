@@ -1740,3 +1740,356 @@ input[type="submit"]:hover, .wp-element-button:hover,
 .woocommerce-checkout #customer_details h3:first-child { margin-top: 0; }
 .woocommerce-checkout #customer_details .col-1, .woocommerce-checkout #customer_details .col-2 { float: none; width: 100%; }
 .woocommerce-checkout #customer_details::before, .woocommerce-checkout #customer_details::after { content: none; display: none; }
+
+/* ورود با پیامک و گوگل */
+.ab-otp[hidden], .ab-otp__step[hidden] { display: none; }
+.ab-otp .form-row { margin: 0 0 .9rem; }
+.ab-otp label { display: block; margin-bottom: .3rem; font-size: .9rem; font-weight: 500; }
+.ab-otp .input-text { text-align: center; letter-spacing: .06em; border-color: rgba(64, 63, 56, .18); background-color: rgba(255, 255, 255, .85); }
+.ab-otp .ab-otp__code { font-size: 1.35rem; letter-spacing: .5em; padding-inline: 1rem .5rem; }
+.ab-otp__hint, .ab-otp__sent { margin: -.25rem 0 1rem; color: var(--ab-ink-soft); font-size: .85rem; line-height: 1.8; }
+.ab-otp__sent { margin-top: 0; }
+.ab-otp__submit { width: 100%; min-height: 50px; }
+.ab-otp__resend { margin: .75rem 0 0; text-align: center; font-size: .88rem; }
+.ab-otp__resend .ab-auth__link:disabled { color: var(--ab-ink-soft); font-weight: 500; cursor: default; text-decoration: none; }
+.ab-otp__msg { margin: .75rem 0 0; font-size: .88rem; text-align: center; color: var(--ab-cedar-dark); }
+.ab-otp__msg:empty { display: none; }
+.ab-otp__msg.is-error { color: var(--ab-danger); }
+
+.ab-auth__or { display: flex; align-items: center; gap: .75rem; margin: 1.1rem 0; color: var(--ab-ink-soft); font-size: .85rem; }
+.ab-auth__or::before, .ab-auth__or::after { content: ""; flex: 1; height: 1px; background: rgba(64, 63, 56, .15); }
+
+.ab-google-button {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: .6rem;
+	min-height: 48px;
+	border: 1px solid rgba(64, 63, 56, .18);
+	border-radius: 999px;
+	background: rgba(255, 255, 255, .9);
+	color: var(--ab-ink);
+	font-weight: 600;
+	text-decoration: none;
+	transition: background-color .15s, box-shadow .15s;
+}
+.ab-google-button:hover { background: #fff; color: var(--ab-ink); box-shadow: 0 6px 16px -8px rgba(31, 58, 64, .35); }
+.ab-google-button:focus-visible { outline: none; box-shadow: var(--ab-focus); }
+
+.ab-auth__more { margin-top: 1.1rem; border-top: 1px solid rgba(64, 63, 56, .12); padding-top: .9rem; }
+.ab-auth__more > summary {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: .4rem;
+	color: var(--ab-petrol);
+	font-size: .9rem;
+	font-weight: 600;
+	cursor: pointer;
+	list-style: none;
+}
+.ab-auth__more > summary::-webkit-details-marker { display: none; }
+.ab-auth__more > summary::after { content: "›"; transform: rotate(90deg); transition: transform .2s; }
+.ab-auth__more[open] > summary::after { transform: rotate(-90deg); }
+.ab-auth__more[open] > summary { margin-bottom: 1rem; }
+
+/* ۱۴) شیشه در همه صفحه‌ها ------------------------------------------------
+ * اصل: شیشه فقط روی پس‌زمینه رنگی دیده می‌شود. پس صفحه‌های خرید (سبد، تسویه، حساب، پایان خرید)
+ * روی «صحنه شب» قرار می‌گیرند و کادرها شیشه روشن‌اند؛ سرصفحه‌ها نوار صحنه با کادر شیشه تیره دارند
+ * (همان زبان بنرهای صفحه اصلی). کارت‌ها روی زمینه کرم با لبه روشن و سایه از زمینه جدا می‌شوند.
+ */
+
+/* صحنه مشترک صفحه‌های خرید */
+.ab-wc-page .ab-entry__content > .woocommerce {
+	position: relative;
+	isolation: isolate;
+	padding: clamp(1rem, 3vw, 2.25rem);
+	border-radius: 28px;
+	background:
+		url("../images/scene-night.svg") 50% 100% / 100% auto no-repeat,
+		linear-gradient(180deg, #1a3136 0%, #22424a 55%, #2d4a48 100%);
+	box-shadow: var(--ab-shadow-lg);
+	color: var(--ab-surface);
+}
+.ab-wc-page .ab-entry__content > .woocommerce::before {
+	content: "";
+	display: block !important;
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	border-radius: inherit;
+	pointer-events: none;
+	background:
+		radial-gradient(26rem 20rem at 78% 12%, rgba(214, 184, 140, .32), transparent 70%),
+		radial-gradient(24rem 18rem at 18% 70%, rgba(166, 111, 83, .3), transparent 70%);
+}
+.ab-wc-page .ab-entry__content > .woocommerce::after { content: none; display: none !important; }
+.ab-wc-page .ab-entry__content { margin-bottom: 0; }
+
+/* متن‌های مستقیم روی صحنه روشن؛ داخل کادرها دوباره تیره */
+.ab-wc-page .woocommerce > h2, .ab-wc-page .woocommerce > h3,
+.ab-wc-page .woocommerce form.checkout > h3, .ab-wc-page .woocommerce-order > h2,
+.ab-wc-page .woocommerce-order > p, .ab-wc-page .woocommerce-order section > h2,
+.ab-wc-page .woocommerce-customer-details > h2, .ab-wc-page .woocommerce-order-details > h2,
+.ab-wc-page #order_review_heading { color: var(--ab-surface); }
+.ab-wc-page .woocommerce a:not(.button):not(.remove):not(.ab-google-button) { color: inherit; }
+
+.ab-glass-light,
+.ab-wc-page .woocommerce table.shop_table,
+.ab-wc-page .woocommerce .cart-collaterals .cart_totals,
+.ab-wc-page .woocommerce-checkout form.checkout #customer_details,
+.ab-wc-page .woocommerce-checkout #payment,
+.ab-wc-page .woocommerce-message, .ab-wc-page .woocommerce-info, .ab-wc-page .woocommerce-error,
+.ab-wc-page .woocommerce-MyAccount-navigation ul,
+.ab-wc-page .woocommerce-MyAccount-content,
+.ab-wc-page .woocommerce-account .woocommerce-Address,
+.ab-wc-page .woocommerce form.checkout_coupon,
+.ab-wc-page .woocommerce form.login:not(.ab-auth__card form),
+.ab-wc-page .woocommerce ul.order_details,
+.ab-wc-page .woocommerce-customer-details address,
+.ab-checkout-summary {
+	border: 1px solid rgba(255, 255, 255, .55) !important;
+	background: rgba(251, 248, 242, .93) !important;
+	box-shadow: 0 1px 0 rgba(255, 255, 255, .8) inset, 0 24px 50px -26px rgba(5, 15, 18, .7) !important;
+	color: var(--ab-ink);
+}
+@supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+	.ab-glass-light,
+	.ab-wc-page .woocommerce table.shop_table,
+	.ab-wc-page .woocommerce .cart-collaterals .cart_totals,
+	.ab-wc-page .woocommerce-checkout form.checkout #customer_details,
+	.ab-wc-page .woocommerce-checkout #payment,
+	.ab-wc-page .woocommerce-message, .ab-wc-page .woocommerce-info, .ab-wc-page .woocommerce-error,
+	.ab-wc-page .woocommerce-MyAccount-navigation ul,
+	.ab-wc-page .woocommerce-MyAccount-content,
+	.ab-wc-page .woocommerce-account .woocommerce-Address,
+	.ab-wc-page .woocommerce form.checkout_coupon,
+	.ab-wc-page .woocommerce ul.order_details,
+	.ab-wc-page .woocommerce-customer-details address,
+	.ab-checkout-summary {
+		background: rgba(251, 248, 242, .8) !important;
+		-webkit-backdrop-filter: blur(18px) saturate(150%);
+		backdrop-filter: blur(18px) saturate(150%);
+	}
+}
+/* جدول جمع کل داخل کادر خودش کادر دوم نگیرد */
+.ab-wc-page .woocommerce .cart-collaterals .cart_totals table.shop_table,
+.ab-wc-page .woocommerce-checkout #order_review table.shop_table + #payment table,
+.ab-wc-page .woocommerce-MyAccount-content table.shop_table,
+.ab-wc-page .woocommerce-order-details table.shop_table + table { box-shadow: none !important; }
+.ab-wc-page .woocommerce .cart-collaterals .cart_totals table.shop_table { border: 0 !important; background: transparent !important; -webkit-backdrop-filter: none; backdrop-filter: none; }
+.ab-wc-page .woocommerce-MyAccount-content { padding: clamp(1.25rem, 3vw, 2rem); border-radius: var(--ab-radius); }
+.ab-wc-page .woocommerce-MyAccount-content table.shop_table { border-color: var(--ab-line) !important; background: rgba(255, 255, 255, .5) !important; -webkit-backdrop-filter: none; backdrop-filter: none; }
+.ab-wc-page .woocommerce-MyAccount-content a:not(.button) { color: var(--ab-petrol); }
+.ab-wc-page .woocommerce-message a:not(.button), .ab-wc-page .woocommerce-info a:not(.button), .ab-wc-page .woocommerce-error a:not(.button),
+.ab-wc-page table.shop_table a:not(.button):not(.remove), .ab-wc-page #payment a, .ab-wc-page #customer_details a { color: var(--ab-petrol) !important; }
+.ab-wc-page .woocommerce ul.order_details { margin: 0 0 1.5rem; padding: 1rem 1.25rem; border-radius: var(--ab-radius); list-style: none; display: flex; flex-wrap: wrap; gap: .75rem 2rem; }
+.ab-wc-page .woocommerce ul.order_details::before, .ab-wc-page .woocommerce ul.order_details::after { content: none; display: none; }
+.ab-wc-page .woocommerce ul.order_details li { float: none; margin: 0; padding: 0; border: 0; font-size: .8rem; color: var(--ab-ink-soft); }
+.ab-wc-page .woocommerce ul.order_details li strong { display: block; margin-top: .2rem; font-size: 1rem; color: var(--ab-ink); }
+.ab-wc-page .woocommerce-customer-details address { padding: 1rem 1.25rem; border-radius: var(--ab-radius); }
+.ab-wc-page .woocommerce-thankyou-order-received {
+	margin: 0 0 1rem;
+	padding: 1rem 1.25rem;
+	border-radius: var(--ab-radius);
+	background: rgba(82, 102, 83, .55);
+	border: 1px solid rgba(255, 255, 255, .25);
+	color: var(--ab-surface);
+	font-size: 1.1rem;
+	font-weight: 700;
+}
+
+/* سبد خالی روی صحنه */
+.ab-wc-page .woocommerce .cart-empty { color: var(--ab-ink); }
+.ab-wc-page .woocommerce .return-to-shop { margin: 1rem 0 0; text-align: center; }
+.ab-wc-page .woocommerce .ab-empty-art { color: var(--ab-gold); }
+
+/* نوار مراحل خرید: کادر شیشه تیره */
+.ab-steps-wrap { margin: 0 0 clamp(1rem, 2.5vw, 1.5rem); }
+.ab-steps {
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	margin: 0 auto;
+	padding: .65rem;
+	max-width: 46rem;
+	list-style: none;
+	border: 1px solid var(--ab-glass-dark-edge);
+	border-radius: 999px;
+	background: rgba(12, 28, 32, .45);
+	counter-reset: none;
+}
+@supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+	.ab-steps { -webkit-backdrop-filter: blur(16px) saturate(140%); backdrop-filter: blur(16px) saturate(140%); }
+}
+.ab-steps__item { position: relative; display: flex; align-items: center; justify-content: center; gap: .5rem; padding: .25rem .4rem; color: rgba(251, 248, 242, .62); font-size: .85rem; white-space: nowrap; }
+.ab-steps__item + .ab-steps__item::before {
+	content: "";
+	position: absolute;
+	inset-inline-start: -14%;
+	top: 50%;
+	width: 28%;
+	height: 1px;
+	background: rgba(251, 248, 242, .25);
+}
+.ab-steps__dot {
+	display: inline-grid;
+	place-items: center;
+	flex: none;
+	width: 26px;
+	height: 26px;
+	border: 1px solid rgba(251, 248, 242, .35);
+	border-radius: 50%;
+	font-size: .78rem;
+	font-weight: 700;
+}
+.ab-steps__item.is-done { color: rgba(251, 248, 242, .85); }
+.ab-steps__item.is-done .ab-steps__dot { border-color: var(--ab-gold); background: var(--ab-gold); color: var(--ab-night); }
+.ab-steps__item.is-current { color: #fff; font-weight: 700; }
+.ab-steps__item.is-current .ab-steps__dot { border-color: #fff; background: #fff; color: var(--ab-night); box-shadow: 0 0 0 4px rgba(255, 255, 255, .15); }
+@media (max-width: 600px) {
+	.ab-steps { border-radius: 22px; padding: .6rem .3rem; }
+	.ab-steps__item { flex-direction: column; gap: .3rem; font-size: .72rem; white-space: normal; text-align: center; line-height: 1.4; }
+	.ab-steps__item + .ab-steps__item::before { top: 1.05rem; }
+}
+
+/* تسویه‌حساب دو مرحله‌ای */
+.ab-checkout--steps [hidden] { display: none !important; }
+.ab-checkout--steps[data-ab-step="1"] #payment { display: none !important; }
+.ab-checkout-next { margin-top: 1.5rem; }
+.ab-checkout-next__btn { width: 100%; min-height: 54px; font-size: 1.05rem !important; }
+.ab-checkout-next__msg { margin: 0 0 .75rem; color: var(--ab-danger); font-size: .9rem; }
+.ab-checkout-next__msg:empty { display: none; }
+.ab-checkout-summary {
+	display: flex;
+	align-items: flex-start;
+	justify-content: space-between;
+	gap: 1rem;
+	padding: 1rem 1.25rem;
+	border-radius: var(--ab-radius);
+}
+.ab-checkout-summary__body p { margin: 0; font-size: .92rem; line-height: 1.9; }
+.ab-checkout-summary__edit { flex: none; }
+@media (min-width: 960px) {
+	.woocommerce form.checkout.ab-checkout--steps[data-ab-step="2"] { grid-template-columns: minmax(0, 1fr); max-width: 46rem; margin-inline: auto; }
+	.woocommerce form.checkout.ab-checkout--steps[data-ab-step="2"] > *,
+	.woocommerce form.checkout.ab-checkout--steps[data-ab-step="2"] #order_review_heading,
+	.woocommerce form.checkout.ab-checkout--steps[data-ab-step="2"] #order_review { grid-column: 1 / -1; grid-row: auto !important; margin-top: 0; }
+	.woocommerce form.checkout.ab-checkout--steps[data-ab-step="2"] #order_review { position: static; }
+}
+.woocommerce form.checkout.ab-checkout--steps[data-ab-step="2"] #order_review_heading { margin: 0; }
+
+/* سرصفحه‌ها: نوار صحنه با کادر شیشه تیره (برگه‌ها، بایگانی‌ها، جست‌وجو، فروشگاه) */
+.ab-page-header:not(.ab-wc-page .ab-page-header),
+.woocommerce-products-header {
+	position: relative;
+	isolation: isolate;
+	display: flex;
+	align-items: flex-end;
+	min-height: clamp(9rem, 18vw, 12rem);
+	margin: 0 0 clamp(1.5rem, 3vw, 2.25rem);
+	padding: clamp(.75rem, 2vw, 1.25rem);
+	border-radius: 26px;
+	overflow: hidden;
+	background: var(--ab-night) url("../images/scene-night.svg") 50% 78% / cover no-repeat;
+	box-shadow: var(--ab-shadow-lg);
+}
+.ab-page-header:not(.ab-wc-page .ab-page-header) > *,
+.woocommerce-products-header > * { position: relative; }
+.ab-page-header:not(.ab-wc-page .ab-page-header) .ab-page-title,
+.woocommerce-products-header__title.page-title {
+	display: inline-block;
+	margin: 0;
+	padding: .55rem 1.25rem;
+	border: 1px solid var(--ab-glass-dark-edge);
+	border-radius: 18px;
+	background: rgba(20, 40, 44, .78);
+	color: var(--ab-surface);
+	font-size: clamp(1.35rem, 1rem + 1.4vw, 2rem);
+	line-height: 1.5;
+}
+.ab-page-header:not(.ab-wc-page .ab-page-header) { flex-direction: column; align-items: flex-start; justify-content: flex-end; gap: .5rem; }
+.woocommerce-products-header { flex-direction: column; align-items: flex-start; justify-content: flex-end; gap: .5rem; }
+.ab-page-header:not(.ab-wc-page .ab-page-header) .ab-page-description,
+.ab-page-header:not(.ab-wc-page .ab-page-header) .archive-description,
+.woocommerce-products-header .term-description,
+.woocommerce-products-header .page-description {
+	max-width: 40rem;
+	margin: 0;
+	padding: .5rem 1rem;
+	border-radius: 14px;
+	background: rgba(20, 40, 44, .7);
+	color: rgba(251, 248, 242, .9);
+	font-size: .92rem;
+}
+.woocommerce-products-header .term-description p, .ab-page-header .archive-description p { margin: 0; }
+@supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+	.ab-page-header:not(.ab-wc-page .ab-page-header) .ab-page-title,
+	.woocommerce-products-header__title.page-title,
+	.ab-page-header:not(.ab-wc-page .ab-page-header) .ab-page-description,
+	.ab-page-header:not(.ab-wc-page .ab-page-header) .archive-description,
+	.woocommerce-products-header .term-description,
+	.woocommerce-products-header .page-description {
+		background: var(--ab-glass-dark);
+		-webkit-backdrop-filter: blur(14px) saturate(140%) brightness(.85);
+		backdrop-filter: blur(14px) saturate(140%) brightness(.85);
+	}
+}
+/* صفحه‌های خرید: عنوان ساده بالای صحنه */
+.ab-wc-page .ab-page-header { margin-block: .25rem 1.25rem; }
+
+/* متن برگه‌ها (درباره، قوانین، پرسش‌ها، تماس) در کادر شیشه‌ای */
+.ab-container--narrow .ab-entry__content {
+	padding: clamp(1.25rem, 4vw, 2.5rem);
+	border: 1px solid var(--ab-glass-edge);
+	border-radius: 24px;
+	background: var(--ab-glass-solid);
+	box-shadow: var(--ab-glass-shadow), 0 30px 60px -40px rgba(31, 58, 64, .45);
+}
+@supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+	.ab-container--narrow .ab-entry__content { background: var(--ab-glass-strong); -webkit-backdrop-filter: var(--ab-glass-blur); backdrop-filter: var(--ab-glass-blur); }
+}
+.ab-container--narrow .ab-entry__content > :first-child { margin-top: 0; }
+.ab-container--narrow .ab-entry__content > :last-child { margin-bottom: 0; }
+
+/* کارت محصول: شیء جدا از زمینه با لبه روشن */
+.woocommerce ul.products li.product, .woocommerce-page ul.products li.product {
+	padding: .6rem .6rem .85rem !important;
+	border: 1px solid var(--ab-glass-edge);
+	border-radius: 20px;
+	background: var(--ab-glass-solid);
+	box-shadow: var(--ab-glass-shadow);
+	transition: transform .25s var(--ab-ease), box-shadow .25s var(--ab-ease);
+}
+@supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+	.woocommerce ul.products li.product, .woocommerce-page ul.products li.product { background: var(--ab-glass); -webkit-backdrop-filter: var(--ab-glass-blur); backdrop-filter: var(--ab-glass-blur); }
+}
+.woocommerce ul.products li.product:hover { transform: translateY(-3px); box-shadow: var(--ab-glass-shadow), 0 26px 44px -24px rgba(31, 58, 64, .5); }
+.woocommerce ul.products li.product a img { border-radius: 12px; }
+.woocommerce ul.products li.product .woocommerce-loop-product__title, .woocommerce ul.products li.product .price { padding-inline: .2rem; }
+.woocommerce ul.products li.product .onsale, .woocommerce ul.products li.product .arabook-badge { margin: .35rem; }
+
+/* صفحه محصول: ستون خلاصه در کادر شیشه‌ای کنار ویترین */
+.woocommerce div.product div.summary {
+	padding: clamp(1.25rem, 3vw, 2rem) !important;
+	border: 1px solid var(--ab-glass-edge);
+	border-radius: 26px;
+	background: var(--ab-glass-solid);
+	box-shadow: var(--ab-glass-shadow), 0 30px 60px -40px rgba(31, 58, 64, .45);
+}
+@supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+	.woocommerce div.product div.summary { background: var(--ab-glass-strong); -webkit-backdrop-filter: var(--ab-glass-blur); backdrop-filter: var(--ab-glass-blur); }
+}
+.woocommerce div.product div.summary > :first-child { margin-top: 0; }
+
+@media (prefers-reduced-transparency: reduce) {
+	.ab-steps, .ab-page-header .ab-page-title, .woocommerce-products-header__title.page-title,
+	.woocommerce ul.products li.product, .woocommerce div.product div.summary, .ab-container--narrow .ab-entry__content {
+		-webkit-backdrop-filter: none !important;
+		backdrop-filter: none !important;
+	}
+}
+@media (prefers-reduced-motion: reduce) {
+	.woocommerce ul.products li.product:hover { transform: none; }
+}
+.ab-wc-page .woocommerce-MyAccount-navigation li a { color: var(--ab-ink) !important; }
+.ab-wc-page .woocommerce-MyAccount-navigation li.is-active a { color: var(--ab-surface) !important; }

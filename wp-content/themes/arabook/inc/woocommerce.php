@@ -297,3 +297,55 @@ function arabook_loop_add_to_cart_args( $args, $product ) {
 	return $args;
 }
 add_filter( 'woocommerce_loop_add_to_cart_args', 'arabook_loop_add_to_cart_args', 20, 2 );
+
+/**
+ * نوار مراحل خرید: سبد ← اطلاعات و ارسال ← پرداخت ← پایان.
+ *
+ * @param int $current شماره مرحله جاری (۱ تا ۴).
+ */
+function arabook_checkout_steps( $current ) {
+	$steps = array(
+		1 => __( 'سبد خرید', 'arabook' ),
+		2 => __( 'اطلاعات و ارسال', 'arabook' ),
+		3 => __( 'پرداخت', 'arabook' ),
+		4 => __( 'پایان خرید', 'arabook' ),
+	);
+	echo '<nav class="ab-steps-wrap" aria-label="' . esc_attr__( 'مراحل خرید', 'arabook' ) . '"><ol class="ab-steps" data-ab-steps data-current="' . esc_attr( $current ) . '">';
+	foreach ( $steps as $n => $label ) {
+		$state = $n < $current ? 'is-done' : ( $n === $current ? 'is-current' : '' );
+		printf(
+			'<li class="ab-steps__item %1$s" data-step="%2$d"%3$s><span class="ab-steps__dot" aria-hidden="true">%4$s</span><span class="ab-steps__label">%5$s</span></li>',
+			esc_attr( $state ),
+			(int) $n,
+			$n === $current ? ' aria-current="step"' : '',
+			esc_html( number_format_i18n( $n ) ),
+			esc_html( $label )
+		);
+	}
+	echo '</ol></nav>';
+}
+add_action( 'woocommerce_before_cart', static function () { arabook_checkout_steps( 1 ); }, 5 );
+add_action( 'woocommerce_before_checkout_form', static function () { arabook_checkout_steps( 2 ); }, 1 );
+add_action( 'woocommerce_before_thankyou', static function () { arabook_checkout_steps( 4 ); }, 1 );
+
+/**
+ * متن‌های مرحله‌بندی تسویه‌حساب برای جاوااسکریپت قالب.
+ */
+function arabook_checkout_step_data() {
+	if ( ! function_exists( 'is_checkout' ) || ! is_checkout() || is_order_received_page() || is_checkout_pay_page() ) {
+		return;
+	}
+	wp_localize_script(
+		'arabook-theme',
+		'arabookCheckout',
+		array(
+			'next'      => __( 'ادامه و انتخاب روش پرداخت', 'arabook' ),
+			'edit'      => __( 'ویرایش', 'arabook' ),
+			'shipTo'    => __( 'ارسال به', 'arabook' ),
+			'contact'   => __( 'تماس', 'arabook' ),
+			'missing'   => __( 'لطفاً فیلدهای ستاره‌دار را کامل کنید.', 'arabook' ),
+			'stepTitle' => __( 'پرداخت و ثبت سفارش', 'arabook' ),
+		)
+	);
+}
+add_action( 'wp_enqueue_scripts', 'arabook_checkout_step_data', 20 );

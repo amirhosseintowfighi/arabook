@@ -114,6 +114,35 @@ class Settings {
 					'audio_unavailable_note' => array( 'label' => __( 'پیام وقتی خرید غیرفعال است', 'arabook-core' ), 'type' => 'text' ),
 				),
 			),
+			'login'   => array(
+				'title'       => __( 'ورود با موبایل و گوگل', 'arabook-core' ),
+				'description' => __( 'کلیدها و رمزها فقط در پایگاه داده ذخیره می‌شوند و پس از ذخیره دوباره نمایش داده نمی‌شوند. امن‌تر است آن‌ها را در wp-config.php با ثابت‌های ARABOOK_SMSIR_API_KEY، ARABOOK_KAVENEGAR_API_KEY و ARABOOK_GOOGLE_CLIENT_SECRET تعریف کنید؛ در آن صورت مقدار این صفحه نادیده گرفته می‌شود. راهنما: docs/09-login.md', 'arabook-core' ),
+				'fields'      => array(
+					'otp_enabled'          => array( 'label' => __( 'ورود و عضویت با کد پیامکی', 'arabook-core' ), 'type' => 'checkbox', 'help' => __( 'فقط پس از تکمیل اطلاعات پنل پیامکی زیر روشن کنید.', 'arabook-core' ) ),
+					'otp_allow_register'   => array( 'label' => __( 'ساخت حساب جدید با موبایل یا گوگل', 'arabook-core' ), 'type' => 'checkbox', 'help' => __( 'اگر خاموش باشد، فقط کاربرانی که قبلاً شماره یا حساب گوگل خود را تأیید کرده‌اند وارد می‌شوند.', 'arabook-core' ) ),
+					'sms_provider'         => array(
+						'label'   => __( 'پنل پیامکی', 'arabook-core' ),
+						'type'    => 'radio',
+						'options' => array(
+							'smsir'     => __( 'اس‌ام‌اس دات آی‌آر (sms.ir) — ارسال وریفای با الگو', 'arabook-core' ),
+							'kavenegar' => __( 'کاوه‌نگار — Verify Lookup با الگو', 'arabook-core' ),
+						),
+					),
+					'smsir_api_key'        => array( 'label' => __( 'sms.ir — کلید API', 'arabook-core' ), 'type' => 'secret' ),
+					'smsir_template_id'    => array( 'label' => __( 'sms.ir — شناسه الگو (Template ID)', 'arabook-core' ), 'type' => 'text', 'help' => __( 'عدد شناسه الگوی تأییدشده در پنل sms.ir.', 'arabook-core' ) ),
+					'smsir_param_name'     => array( 'label' => __( 'sms.ir — نام متغیر کد در الگو', 'arabook-core' ), 'type' => 'text', 'help' => __( 'دقیقاً همان نامی که در متن الگو نوشته‌اید؛ مثلاً اگر متن الگو «کد ورود شما: #CODE#» است، بنویسید CODE.', 'arabook-core' ) ),
+					'kavenegar_api_key'    => array( 'label' => __( 'کاوه‌نگار — کلید API', 'arabook-core' ), 'type' => 'secret' ),
+					'kavenegar_template'   => array( 'label' => __( 'کاوه‌نگار — نام الگو', 'arabook-core' ), 'type' => 'text', 'help' => __( 'نام الگوی تأییدشده در پنل کاوه‌نگار؛ کد در متغیر %token% آن قرار می‌گیرد.', 'arabook-core' ) ),
+					'google_enabled'       => array( 'label' => __( 'ورود با گوگل', 'arabook-core' ), 'type' => 'checkbox' ),
+					'google_client_id'     => array(
+						'label' => __( 'گوگل — Client ID', 'arabook-core' ),
+						'type'  => 'text',
+						/* translators: %s: نشانی بازگشت */
+						'help'  => sprintf( __( 'در Google Cloud Console یک «OAuth client ID» از نوع Web application بسازید و این نشانی را دقیقاً در Authorized redirect URIs وارد کنید: %s', 'arabook-core' ), \AraBook\Core\Google_Login::redirect_uri() ),
+					),
+					'google_client_secret' => array( 'label' => __( 'گوگل — Client secret', 'arabook-core' ), 'type' => 'secret' ),
+				),
+			),
 			'general' => array(
 				'title'  => __( 'عمومی', 'arabook-core' ),
 				'fields' => array(
@@ -207,6 +236,16 @@ class Settings {
 					case 'textarea':
 						$out[ $key ] = sanitize_textarea_field( (string) $raw );
 						break;
+					case 'secret':
+						// فیلد رمز خالی یعنی «تغییر نده»؛ پاک کردن فقط با تیک «حذف».
+						if ( ! empty( $input[ $key . '__clear' ] ) ) {
+							$out[ $key ] = '';
+						} elseif ( '' === trim( (string) $raw ) ) {
+							$out[ $key ] = (string) arabook_get_option( $key, '' );
+						} else {
+							$out[ $key ] = preg_replace( '/[^A-Za-z0-9_\-\.=+\/]/', '', trim( (string) $raw ) );
+						}
+						break;
 					case 'radio':
 						$out[ $key ] = array_key_exists( $raw, $field['options'] ) ? $raw : $defaults[ $key ];
 						break;
@@ -232,6 +271,17 @@ class Settings {
 		}
 
 		$out['footer_about'] = mb_substr( $out['footer_about'], 0, 400 );
+
+		$out['smsir_template_id'] = preg_replace( '/\D/', '', arabook_to_latin_digits( $out['smsir_template_id'] ) );
+		$out['smsir_param_name']  = preg_replace( '/[^A-Za-z0-9_]/', '', $out['smsir_param_name'] );
+		$out['kavenegar_template'] = preg_replace( '/[^A-Za-z0-9_\-]/', '', $out['kavenegar_template'] );
+		$out['google_client_id']  = preg_replace( '/[^A-Za-z0-9_\-\.]/', '', $out['google_client_id'] );
+		if ( $out['otp_enabled'] && ! \AraBook\Core\Sms\Provider::from_settings( $out ) ) {
+			add_settings_error( self::OPTION, 'otp_enabled', __( 'ورود پیامکی روشن شد اما اطلاعات پنل پیامکی کامل نیست؛ تا تکمیل آن، فرم ورود با موبایل نمایش داده نمی‌شود.', 'arabook-core' ), 'warning' );
+		}
+		if ( $out['google_enabled'] && ( '' === $out['google_client_id'] || '' === arabook_secret( 'google_client_secret', $out ) ) ) {
+			add_settings_error( self::OPTION, 'google_enabled', __( 'ورود با گوگل روشن شد اما Client ID یا Client secret خالی است؛ تا تکمیل آن، دکمه گوگل نمایش داده نمی‌شود.', 'arabook-core' ), 'warning' );
+		}
 
 		return $out;
 	}
@@ -304,6 +354,27 @@ class Settings {
 				break;
 			case 'textarea':
 				printf( '<textarea id="%1$s" name="%2$s" rows="3" class="large-text">%3$s</textarea>', esc_attr( $id ), esc_attr( $name ), esc_textarea( $value ) );
+				break;
+			case 'secret':
+				$const = arabook_secret_constant( $key );
+				if ( $const && defined( $const ) ) {
+					/* translators: %s: نام ثابت */
+					echo '<p><code dir="ltr">' . esc_html( $const ) . '</code> ' . esc_html__( 'در wp-config.php تعریف شده و همان استفاده می‌شود.', 'arabook-core' ) . '</p>';
+					break;
+				}
+				printf(
+					'<input type="password" id="%1$s" name="%2$s" value="" class="regular-text" dir="ltr" autocomplete="new-password" placeholder="%3$s">',
+					esc_attr( $id ),
+					esc_attr( $name ),
+					esc_attr( '' !== (string) $value ? __( '•••••••• ذخیره شده — برای تغییر، مقدار جدید را وارد کنید', 'arabook-core' ) : '' )
+				);
+				if ( '' !== (string) $value ) {
+					printf(
+						'<label style="display:block;margin-top:.4em"><input type="checkbox" name="%1$s" value="1"> %2$s</label>',
+						esc_attr( self::OPTION . '[' . $key . '__clear]' ),
+						esc_html__( 'حذف مقدار ذخیره‌شده', 'arabook-core' )
+					);
+				}
 				break;
 			case 'code':
 				printf( '<textarea id="%1$s" name="%2$s" rows="5" class="large-text code" dir="ltr">%3$s</textarea>', esc_attr( $id ), esc_attr( $name ), esc_textarea( $value ) );
