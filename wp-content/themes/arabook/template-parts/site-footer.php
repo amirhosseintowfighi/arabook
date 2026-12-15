@@ -83,6 +83,10 @@ $arabook_enamad = $arabook_core ? \AraBook\Core\Store_Info::render_enamad() : ''
 	<div class="ab-footer__bottom">
 		<div class="ab-container">
 			<p class="ab-footer__copyright"><?php echo esc_html( arabook_copyright_text() ); ?></p>
+			<?php $arabook_credit = arabook_footer_credit(); ?>
+			<?php if ( '' !== $arabook_credit ) : ?>
+				<p class="ab-footer__credit"><?php echo wp_kses( $arabook_credit, array( 'a' => array( 'href' => true, 'lang' => true, 'rel' => true ), 'span' => array( 'class' => true, 'role' => true, 'aria-label' => true ) ) ); ?></p>
+			<?php endif; ?>
 		</div>
 	</div>
 </footer>
