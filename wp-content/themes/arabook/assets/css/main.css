@@ -559,12 +559,13 @@ input[type="submit"]:hover, .wp-element-button:hover,
 	color: #e6dfcf;
 	/* بالای پانوشت شفاف است تا تپه‌ها از رنگ صفحه بیرون بیایند */
 	background: linear-gradient(to bottom, transparent 0, transparent 120px, var(--ab-night) 120px, #1b3036 100%);
+	overflow-x: clip;
 }
 .ab-footer a { color: #f4ecdc; }
 .ab-footer a:hover { color: var(--ab-gold); }
 .ab-footer :focus-visible { outline-color: var(--ab-gold); }
-.ab-footer__horizon { display: block; width: 100%; height: 121px; margin-bottom: -1px; }
-.ab-footer__stars { display: block; width: 100%; height: 90px; }
+.ab-footer__horizon { display: block; width: 100%; height: 121px; margin-bottom: -1px; overflow: hidden; }
+.ab-footer__stars { display: block; width: 100%; height: 90px; overflow: hidden; }
 .ab-footer:not(:has(.ab-footer__horizon)) { padding-top: 2rem; background: var(--ab-night); }
 .ab-footer__grid {
 	display: grid;
@@ -588,6 +589,17 @@ input[type="submit"]:hover, .wp-element-button:hover,
 .ab-footer .arabook-admin-hint { color: #e2dac9; }
 .ab-footer__bottom { border-top: 1px solid rgba(233, 224, 208, .12); padding-block: 1rem; font-size: .875rem; color: #cfc6b4; }
 .ab-footer__bottom p { margin: 0; }
+.ab-footer__bottom .ab-container { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 1.5rem; }
+.ab-footer__credit a { color: var(--ab-gold); font-weight: 700; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .3em; }
+.ab-footer__credit a:hover { color: #f4ecdc; }
+.ab-footer__heart { display: inline-block; margin-inline: .15em; font-size: .9em; line-height: 1; }
+@media (prefers-reduced-motion: no-preference) {
+	.ab-footer__credit:hover .ab-footer__heart { animation: ab-heartbeat 1s ease-in-out; }
+}
+@keyframes ab-heartbeat { 0%, 100% { transform: scale(1); } 30% { transform: scale(1.25); } 60% { transform: scale(.95); } }
+@media (max-width: 599.98px) {
+	.ab-footer__bottom .ab-container { flex-direction: column; text-align: center; }
+}
 
 /* ۷) اجزای مشترک -------------------------------------------------------- */
 .arabook-section-head {
@@ -1350,3 +1362,6 @@ input[type="submit"]:hover, .wp-element-button:hover,
 	body { background: #fff; color: #000; }
 	a { color: #000; }
 }
+
+/* بزرگ‌نمایی گالری محصول از قاب تصویر بیرون نزند */
+.woocommerce-product-gallery__image { position: relative; overflow: hidden; }
