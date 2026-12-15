@@ -1121,6 +1121,12 @@ input[type="submit"]:hover, .wp-element-button:hover,
 .woocommerce-error { border-inline-start-color: var(--ab-danger) !important; }
 .woocommerce-error::before { color: var(--ab-danger) !important; }
 .woocommerce-message .button, .woocommerce-info .button, .woocommerce-error .button { float: inline-end !important; min-height: 38px; margin-inline-start: 1rem; font-size: .85rem; }
+/* موبایل: دکمه اعلان زیر متن و تمام‌عرض، نه فشرده کنار آن */
+@media (max-width: 600px) {
+	.woocommerce-message .button, .woocommerce-info .button, .woocommerce-error .button { float: none !important; display: flex; width: 100%; justify-content: center; margin: .75rem 0 0; }
+	.woocommerce-message, .woocommerce-info, .woocommerce-error { display: flex; flex-direction: column; align-items: stretch; }
+	.woocommerce table.cart td.actions .coupon .button { flex: 1 1 100%; }
+}
 .woocommerce-error li { margin: 0; }
 .woocommerce-error li + li { margin-top: .35rem; }
 
@@ -1134,6 +1140,11 @@ input[type="submit"]:hover, .wp-element-button:hover,
 }
 .woocommerce table.shop_table th { background: rgba(255, 255, 255, .35); font-weight: 700; text-align: start; padding: .85rem 1rem; }
 .woocommerce table.shop_table td { padding: .85rem 1rem; border-top: 1px solid rgba(168, 156, 130, .3) !important; text-align: start; }
+/* سرستون‌های ردیفی (جمع جزء، مرسوله، مجموع) هم‌رنگ و هم‌خط با سلول کنارشان، بی‌درز */
+.woocommerce table.shop_table tbody th, .woocommerce table.shop_table tfoot th { background: transparent; border-top: 1px solid rgba(168, 156, 130, .3) !important; }
+.woocommerce table.shop_table tfoot tr:last-child th, .woocommerce table.shop_table tfoot tr:last-child td { font-size: 1.05rem; }
+/* راه‌راه پیش‌فرض ووکامرس در جدول‌های موبایل با کادر شیشه‌ای ناهمخوان است */
+.woocommerce table.shop_table tr:nth-child(2n) td, .woocommerce-page table.shop_table tr:nth-child(2n) td { background: transparent; }
 .woocommerce table.shop_table td.product-thumbnail img { width: 64px; border-radius: 6px; }
 .woocommerce table.cart td.actions .coupon .input-text { width: 160px !important; min-height: 46px; margin-inline-end: .5rem; float: none; }
 .woocommerce table.cart td.actions { text-align: end; }
@@ -1149,8 +1160,13 @@ input[type="submit"]:hover, .wp-element-button:hover,
 @media (min-width: 960px) {
 	.woocommerce form.checkout { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: start; }
 	.woocommerce form.checkout #order_review_heading { grid-column: 2; grid-row: 1; margin: 0; }
-	.woocommerce form.checkout #order_review { grid-column: 2; grid-row: 1; margin-top: 2.75rem; position: sticky; top: calc(var(--ab-header-h) + 24px); }
+	.woocommerce form.checkout #order_review { grid-column: 2; grid-row: 1; margin-top: 2.75rem; }
 	.woocommerce form.checkout #customer_details { grid-column: 1; grid-row: 1; }
+	/* خطاهای ثبت سفارش (که ووکامرس به ابتدای فرم اضافه می‌کند) بالای هر دو ستون، نه در یک خانه خالی شبکه */
+	.woocommerce form.checkout > .woocommerce-NoticeGroup { grid-column: 1 / -1; grid-row: 1; }
+	.woocommerce form.checkout:has(> .woocommerce-NoticeGroup) #order_review_heading,
+	.woocommerce form.checkout:has(> .woocommerce-NoticeGroup) #order_review,
+	.woocommerce form.checkout:has(> .woocommerce-NoticeGroup) #customer_details { grid-row: 2; }
 }
 .woocommerce form.checkout .col2-set .col-1, .woocommerce form.checkout .col2-set .col-2 { float: none; width: 100%; }
 .woocommerce form .form-row { padding: 0; margin: 0 0 1rem; }
@@ -1170,9 +1186,18 @@ input[type="submit"]:hover, .wp-element-button:hover,
 .woocommerce-checkout #payment .place-order { padding: 1.25rem !important; }
 .woocommerce #payment #place_order { width: 100%; min-height: 54px; font-size: 1.1rem; float: none; }
 .woocommerce-checkout #order_review_heading { font-size: 1.2rem; }
+/* خلاصه سفارش فقط وقتی چسبان است که کامل در صفحه جا شود؛ وگرنه دکمه «ثبت سفارش» هنگام پیمایش پنهان می‌ماند */
+@media (min-width: 960px) and (min-height: 1000px) {
+	.woocommerce form.checkout #order_review { position: sticky; top: calc(var(--ab-header-h) + 24px); }
+	.admin-bar .woocommerce form.checkout #order_review { top: calc(var(--ab-header-h) + 56px); }
+}
 .select2-container .select2-selection--single { height: 48px; border: 1.5px solid var(--ab-line-strong); border-radius: var(--ab-radius-sm); }
 .select2-container--default .select2-selection--single .select2-selection__rendered { line-height: 46px; padding-inline: .9rem 2rem; }
 .select2-container--default .select2-selection--single .select2-selection__arrow { height: 46px; }
+/* متن انتخاب‌شده دقیقاً وسط کادر (ووکامرس line-height خودش را با انتخابگر قوی‌تری می‌گذارد) */
+.woocommerce form .form-row .select2-container .select2-selection--single { display: flex; align-items: center; height: 48px; }
+.woocommerce form .form-row .select2-container .select2-selection--single .select2-selection__rendered { line-height: 1.5; padding-block: 0; width: 100%; }
+.woocommerce form .form-row .select2-container .select2-selection--single .select2-selection__arrow { top: 0; height: 100%; display: flex; align-items: center; }
 .select2-dropdown { border-color: var(--ab-line-strong); }
 .select2-container--default .select2-results__option--highlighted[aria-selected], .select2-container--default .select2-results__option--highlighted[data-selected] { background: var(--ab-cedar); }
 
@@ -1308,6 +1333,7 @@ input[type="submit"]:hover, .wp-element-button:hover,
 .woocommerce-account .woocommerce-Address,
 .ab-comment-list .comment-body { border-radius: var(--ab-radius); }
 .woocommerce .cart-collaterals .cart_totals table.shop_table th { background: transparent; }
+.woocommerce .cart-collaterals .cart_totals table.shop_table tr:first-child th, .woocommerce .cart-collaterals .cart_totals table.shop_table tr:first-child td { border-top: 0 !important; }
 @supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
 .ab-glass,
 .arabook-categories__link,
