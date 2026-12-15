@@ -340,7 +340,16 @@ input[type="submit"]:hover, .wp-element-button:hover,
 }
 .ab-has-sticky-header .ab-header { position: sticky; top: 0; }
 .admin-bar.ab-has-sticky-header .ab-header { top: 32px; }
-@media (max-width: 782px) { .admin-bar.ab-has-sticky-header .ab-header { top: 0; } }
+@media (max-width: 782px) { .admin-bar.ab-has-sticky-header .ab-header { top: 46px; } }
+@media (max-width: 600px) {
+	.admin-bar.ab-has-sticky-header .ab-header { top: 0; }
+	/* body برای پس‌زمینه position دارد؛ نوار مدیریت (absolute در موبایل) باید همچنان بالای صفحه بماند، نه روی سربرگ */
+	body.admin-bar #wpadminbar { top: calc(-1 * var(--wp-admin--admin-bar--height, 46px)); }
+}
+/* فرم فراموشی و بازنشانی گذرواژه بیش از حد پهن نشود */
+.woocommerce form.lost_reset_password { max-width: 40rem; }
+.woocommerce form.lost_reset_password .form-row-first,
+.woocommerce form.lost_reset_password .form-row-last { float: none; width: 100%; }
 
 .ab-header__bar {
 	display: flex;
@@ -1179,7 +1188,19 @@ input[type="submit"]:hover, .wp-element-button:hover,
 .woocommerce-MyAccount-navigation li.is-active a { background: var(--ab-night); color: var(--ab-surface); font-weight: 600; }
 .woocommerce-account .u-columns.col2-set { display: grid; gap: 2rem; }
 @media (min-width: 900px) { .woocommerce-account .u-columns.col2-set { grid-template-columns: 1fr 1fr; } }
-.woocommerce-account .u-columns .u-column1, .woocommerce-account .u-columns .u-column2 { float: none; width: auto; }
+.woocommerce-account .u-columns .u-column1, .woocommerce-account .u-columns .u-column2 { float: none !important; width: auto !important; display: flex; flex-direction: column; }
+/* دو کادر ورود و عضویت هم‌قد */
+.woocommerce-account .u-columns .u-column1 > form, .woocommerce-account .u-columns .u-column2 > form { flex: 1; margin: 0; }
+.woocommerce-account .u-columns h2 { margin: 0 0 .85rem; font-size: 1.35rem; }
+/* ردیف «مرا به خاطر بسپار» و دکمه ورود: هم‌تراز، چک‌باکس در راست و دکمه در چپ */
+.woocommerce form.login .form-row:has(.woocommerce-form-login__submit) { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem 1rem; }
+.woocommerce form.login .form-row:has(.woocommerce-form-login__submit)::before,
+.woocommerce form.login .form-row:has(.woocommerce-form-login__submit)::after { content: none; display: none; }
+.woocommerce form.login .woocommerce-form-login__rememberme { display: inline-flex; align-items: center; gap: .5rem; margin: 0; }
+.woocommerce form.login .woocommerce-form-login__rememberme input { margin: 0; }
+.woocommerce form.login .woocommerce-form-login__submit { order: 2; margin: 0; }
+/* جای خالی اعلان‌ها در چیدمان grid فاصله اضافه نسازد */
+.woocommerce-notices-wrapper:empty { display: none; }
 /* clearfix ووکامرس (::before/::after) در چیدمان grid/flex یک خانه خالی می‌گیرد و ستون‌ها را پله‌ای می‌کند */
 .woocommerce-account .u-columns.col2-set::before, .woocommerce-account .u-columns.col2-set::after,
 .woocommerce-account .woocommerce::before, .woocommerce-account .woocommerce::after,
