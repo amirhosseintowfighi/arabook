@@ -215,6 +215,160 @@
 		} );
 	} );
 
+	// تسویه‌حساب دو مرحله‌ای: ۱) اطلاعات و ارسال ۲) پرداخت. بدون جاوااسکریپت همه‌چیز در یک صفحه می‌ماند.
+	var checkout = document.querySelector( 'form.checkout' );
+	var details  = checkout && checkout.querySelector( '#customer_details' );
+	var ckText   = window.arabookCheckout;
+	if ( checkout && details && ckText && window.jQuery ) {
+		var $ = window.jQuery;
+		var stepsNav = document.querySelector( '[data-ab-steps]' );
+		var reduce = window.matchMedia( '(prefers-reduced-motion: reduce)' ).matches;
+
+		var nextWrap = document.createElement( 'div' );
+		nextWrap.className = 'ab-checkout-next';
+		nextWrap.innerHTML = '<p class="ab-checkout-next__msg" role="alert"></p><button type="button" class="button alt ab-checkout-next__btn"></button>';
+		nextWrap.querySelector( 'button' ).textContent = ckText.next;
+		details.appendChild( nextWrap );
+
+		var summary = document.createElement( 'div' );
+		summary.className = 'ab-checkout-summary';
+		summary.hidden = true;
+		summary.innerHTML = '<div class="ab-checkout-summary__body"></div><button type="button" class="ab-auth__link ab-checkout-summary__edit"></button>';
+		summary.querySelector( 'button' ).textContent = ckText.edit;
+		var reviewHeading = checkout.querySelector( '#order_review_heading' );
+		checkout.insertBefore( summary, reviewHeading || checkout.firstChild );
+
+		var val = function ( id ) {
+			var el = checkout.querySelector( '#' + id );
+			if ( ! el ) {
+				return '';
+			}
+			if ( 'SELECT' === el.tagName ) {
+				return el.value ? el.options[ el.selectedIndex ].text : '';
+			}
+			return el.value.trim();
+		};
+		var fillSummary = function () {
+			var useShipping = checkout.querySelector( '#ship-to-different-address-checkbox' );
+			var p = useShipping && useShipping.checked ? 'shipping' : 'billing';
+			var name = [ val( p + '_first_name' ), val( p + '_last_name' ) ].join( ' ' ).trim();
+			var addr = [ val( p + '_state' ), val( p + '_city' ), val( p + '_address_1' ), val( p + '_address_2' ) ].filter( Boolean ).join( '، ' );
+			var contact = [ val( 'billing_phone' ), val( 'billing_email' ) ].filter( Boolean ).join( ' · ' );
+			var body = summary.querySelector( '.ab-checkout-summary__body' );
+			body.textContent = '';
+			[ [ ckText.shipTo, [ name, addr, val( p + '_postcode' ) ].filter( Boolean ).join( ' — ' ) ], [ ckText.contact, contact ] ].forEach( function ( row ) {
+				if ( ! row[ 1 ] ) {
+					return;
+				}
+				var line = document.createElement( 'p' );
+				var strong = document.createElement( 'strong' );
+				strong.textContent = row[ 0 ] + ': ';
+				line.appendChild( strong );
+				line.appendChild( document.createTextNode( row[ 1 ] ) );
+				body.appendChild( line );
+			} );
+		};
+
+		var setStep = function ( step, scroll ) {
+			checkout.setAttribute( 'data-ab-step', String( step ) );
+			details.hidden = 2 === step;
+			summary.hidden = 1 === step;
+			if ( 2 === step ) {
+				fillSummary();
+			}
+			if ( stepsNav ) {
+				stepsNav.querySelectorAll( '.ab-steps__item' ).forEach( function ( li ) {
+					var n = parseInt( li.getAttribute( 'data-step' ), 10 );
+					var current = n === step + 1;
+					li.classList.toggle( 'is-done', n < step + 1 );
+					li.classList.toggle( 'is-current', current );
+					if ( current ) {
+						li.setAttribute( 'aria-current', 'step' );
+					} else {
+						li.removeAttribute( 'aria-current' );
+					}
+				} );
+			}
+			if ( scroll ) {
+				var target = stepsNav || checkout;
+				target.scrollIntoView( { behavior: reduce ? 'auto' : 'smooth', block: 'start' } );
+				var focusEl = 2 === step ? reviewHeading : details.querySelector( 'h3' );
+				if ( focusEl ) {
+					focusEl.setAttribute( 'tabindex', '-1' );
+					focusEl.focus( { preventScroll: true } );
+				}
+			}
+		};
+
+		var validateDetails = function () {
+			var $fields = $( details ).find( '.input-text, select, input:checkbox' ).filter( ':visible' );
+			$fields.trigger( 'validate' );
+			var invalid = [];
+			details.querySelectorAll( '.form-row.validate-required' ).forEach( function ( row ) {
+				if ( ! row.offsetParent ) {
+					return;
+				}
+				var input = row.querySelector( 'input:not([type="hidden"]), select, textarea' );
+				if ( ! input ) {
+					return;
+				}
+				var empty = 'checkbox' === input.type ? ! input.checked : ! String( input.value || '' ).trim();
+				if ( empty || row.classList.contains( 'woocommerce-invalid' ) ) {
+					row.classList.add( 'woocommerce-invalid', 'woocommerce-invalid-required-field' );
+					invalid.push( input );
+				}
+			} );
+			details.querySelectorAll( '.form-row.woocommerce-invalid' ).forEach( function ( row ) {
+				var input = row.querySelector( 'input, select, textarea' );
+				if ( row.offsetParent && input && invalid.indexOf( input ) < 0 ) {
+					invalid.push( input );
+				}
+			} );
+			return invalid;
+		};
+
+		nextWrap.querySelector( 'button' ).addEventListener( 'click', function () {
+			var invalid = validateDetails();
+			var msg = nextWrap.querySelector( '.ab-checkout-next__msg' );
+			if ( invalid.length ) {
+				msg.textContent = ckText.missing;
+				invalid[ 0 ].focus();
+				return;
+			}
+			msg.textContent = '';
+			setStep( 2, true );
+		} );
+		summary.querySelector( 'button' ).addEventListener( 'click', function () {
+			setStep( 1, true );
+		} );
+
+		// Enter در مرحله اول فرم را ثبت نکند؛ به مرحله بعد برود.
+		document.addEventListener( 'submit', function ( e ) {
+			if ( e.target === checkout && '1' === checkout.getAttribute( 'data-ab-step' ) ) {
+				e.preventDefault();
+				e.stopImmediatePropagation();
+				nextWrap.querySelector( 'button' ).click();
+			}
+		}, true );
+
+		// خطای سرور مربوط به فیلدهای مرحله اول ← بازگشت به همان مرحله.
+		$( document.body ).on( 'checkout_error', function () {
+			var back = false;
+			document.querySelectorAll( '.woocommerce-NoticeGroup-checkout [data-id], .woocommerce-error [data-id]' ).forEach( function ( li ) {
+				var id = li.getAttribute( 'data-id' );
+				if ( id && details.querySelector( '[id="' + id.replace( /"/g, '' ) + '"]' ) ) {
+					back = true;
+				}
+			} );
+			if ( back ) {
+				setStep( 1, false );
+			}
+		} );
+
+		checkout.classList.add( 'ab-checkout--steps' );
+		setStep( 1, false );
+	}
+
 	syncStaticDrawers();
 	window.matchMedia( '(min-width: 1024px)' ).addEventListener( 'change', syncStaticDrawers );
 }() );

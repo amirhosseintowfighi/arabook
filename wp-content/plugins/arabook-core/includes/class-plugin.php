@@ -63,6 +63,10 @@ final class Plugin {
 		( new Search() )->register_hooks();
 		( new Admin\Setup() )->register_hooks();
 		( new Elementor\Integration() )->register_hooks();
+		( new Otp_Login() )->register_hooks();
+		( new Google_Login() )->register_hooks();
+
+		add_filter( 'woocommerce_payment_gateways', array( $this, 'register_gateways' ) );
 
 		add_action( 'widgets_init', array( $this, 'register_widgets' ) );
 		add_action( 'wp_enqueue_scripts', array( $this, 'enqueue_front' ) );
@@ -71,6 +75,17 @@ final class Plugin {
 		 * پس از بارگذاری کامل افزونه آرابوک.
 		 */
 		do_action( 'arabook_core_loaded' );
+	}
+
+	/**
+	 * ثبت درگاه‌های پرداخت.
+	 *
+	 * @param array $gateways درگاه‌ها.
+	 * @return array
+	 */
+	public function register_gateways( $gateways ) {
+		$gateways[] = Payments\Zarinpal_Gateway::class;
+		return $gateways;
 	}
 
 	/**

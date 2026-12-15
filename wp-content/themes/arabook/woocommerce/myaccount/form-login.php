@@ -15,21 +15,43 @@ defined( 'ABSPATH' ) || exit;
 $arabook_can_register = 'yes' === get_option( 'woocommerce_enable_myaccount_registration' );
 // phpcs:ignore WordPress.Security.NonceVerification.Missing -- فقط انتخاب زبانه فعال پس از ارسال ناموفق فرم عضویت.
 $arabook_active = ( $arabook_can_register && isset( $_POST['register'] ) ) ? 'register' : 'login';
+// phpcs:ignore WordPress.Security.NonceVerification.Missing
+$arabook_posted = isset( $_POST['login'] ) || isset( $_POST['register'] );
+// ورود با پیامک و گوگل از افزونه آرابوک (اگر فعال و پیکربندی شده باشند).
+$arabook_otp    = class_exists( '\AraBook\Core\Otp_Login' ) && \AraBook\Core\Otp_Login::enabled();
+$arabook_google = class_exists( '\AraBook\Core\Google_Login' ) && \AraBook\Core\Google_Login::enabled();
+// phpcs:ignore WordPress.Security.NonceVerification.Recommended
+$arabook_redirect = isset( $_GET['redirect_to'] ) ? wp_validate_redirect( esc_url_raw( wp_unslash( $_GET['redirect_to'] ) ), '' ) : '';
 
 do_action( 'woocommerce_before_customer_login_form' ); ?>
 
 <div class="ab-auth__card" id="customer_login" data-ab-tabs="<?php echo esc_attr( $arabook_active ); ?>">
 	<div class="ab-auth__intro">
 		<span class="ab-auth__mark" aria-hidden="true"><?php echo arabook_icon( 'sparkle', 22 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span>
-		<h2 class="ab-auth__title"><?php esc_html_e( 'به آرابوک خوش آمدید', 'arabook' ); ?></h2>
+		<h2 class="ab-auth__title"><?php echo $arabook_otp ? esc_html__( 'ورود یا ثبت‌نام', 'arabook' ) : esc_html__( 'به آرابوک خوش آمدید', 'arabook' ); ?></h2>
 		<p class="ab-auth__lead">
 			<?php
-			echo $arabook_can_register
-				? esc_html__( 'وارد حساب خود شوید یا در چند ثانیه عضو شوید.', 'arabook' )
-				: esc_html__( 'برای پیگیری سفارش‌ها و دسترسی به خریدهایتان وارد شوید.', 'arabook' );
+			if ( $arabook_otp ) {
+				esc_html_e( 'شماره همراهتان را وارد کنید؛ کد تأیید برایتان پیامک می‌شود.', 'arabook' );
+			} else {
+				echo $arabook_can_register
+					? esc_html__( 'وارد حساب خود شوید یا در چند ثانیه عضو شوید.', 'arabook' )
+					: esc_html__( 'برای پیگیری سفارش‌ها و دسترسی به خریدهایتان وارد شوید.', 'arabook' );
+			}
 			?>
 		</p>
 	</div>
+
+	<?php
+	if ( $arabook_otp ) {
+		\AraBook\Core\Otp_Login::render_form( $arabook_redirect );
+		if ( $arabook_google ) {
+			echo '<p class="ab-auth__or"><span>' . esc_html__( 'یا', 'arabook' ) . '</span></p>';
+			\AraBook\Core\Google_Login::render_button( $arabook_redirect );
+		}
+		echo '<details class="ab-auth__more"' . ( $arabook_posted ? ' open' : '' ) . '><summary>' . esc_html__( 'ورود با ایمیل و گذرواژه', 'arabook' ) . '</summary>';
+	}
+	?>
 
 	<?php if ( $arabook_can_register ) : ?>
 		<div class="ab-auth__tabs" role="tablist" aria-label="<?php esc_attr_e( 'ورود یا عضویت', 'arabook' ); ?>" hidden>
@@ -122,6 +144,15 @@ do_action( 'woocommerce_before_customer_login_form' ); ?>
 			<p class="ab-auth__switch"><?php esc_html_e( 'قبلاً عضو شده‌اید؟', 'arabook' ); ?> <button type="button" class="ab-auth__link" data-ab-tab="login"><?php esc_html_e( 'وارد شوید', 'arabook' ); ?></button></p>
 		</section>
 	<?php endif; ?>
+
+	<?php
+	if ( $arabook_otp ) {
+		echo '</details>';
+	} elseif ( $arabook_google ) {
+		echo '<p class="ab-auth__or"><span>' . esc_html__( 'یا', 'arabook' ) . '</span></p>';
+		\AraBook\Core\Google_Login::render_button( $arabook_redirect );
+	}
+	?>
 </div>
 
 <?php do_action( 'woocommerce_after_customer_login_form' ); ?>

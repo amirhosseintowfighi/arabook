@@ -36,6 +36,18 @@ function arabook_default_settings() {
 		'audio_unavailable_note'   => 'این کتاب صوتی به‌زودی برای فروش عرضه می‌شود.',
 		// عمومی.
 		'persian_digits'           => 1,
+		// ورود با موبایل و گوگل.
+		'otp_enabled'              => 0,
+		'otp_allow_register'       => 1,
+		'sms_provider'             => 'smsir',
+		'smsir_api_key'            => '',
+		'smsir_template_id'        => '',
+		'smsir_param_name'         => 'CODE',
+		'kavenegar_api_key'        => '',
+		'kavenegar_template'       => '',
+		'google_enabled'           => 0,
+		'google_client_id'         => '',
+		'google_client_secret'     => '',
 		'classic_cart_checkout'    => 1,
 		'restrict_rest_users'      => 1,
 		'delete_data_on_uninstall' => 0,
@@ -280,4 +292,58 @@ function arabook_is_valid_isbn( $isbn ) {
 function arabook_locate_template( $name ) {
 	$theme_file = locate_template( array( 'arabook-core/' . $name ) );
 	return $theme_file ? $theme_file : ARABOOK_CORE_DIR . 'templates/' . $name;
+}
+
+/**
+ * نام ثابت wp-config متناظر با یک کلید محرمانه.
+ *
+ * @param string $key کلید تنظیم.
+ * @return string
+ */
+function arabook_secret_constant( $key ) {
+	$map = array(
+		'smsir_api_key'        => 'ARABOOK_SMSIR_API_KEY',
+		'kavenegar_api_key'    => 'ARABOOK_KAVENEGAR_API_KEY',
+		'google_client_secret' => 'ARABOOK_GOOGLE_CLIENT_SECRET',
+	);
+	return $map[ $key ] ?? '';
+}
+
+/**
+ * خواندن یک مقدار محرمانه: اول ثابت wp-config، سپس تنظیمات ذخیره‌شده.
+ *
+ * @param string     $key      کلید تنظیم.
+ * @param array|null $settings تنظیمات (برای اعتبارسنجی پیش از ذخیره)؛ پیش‌فرض: تنظیمات ذخیره‌شده.
+ * @return string
+ */
+function arabook_secret( $key, $settings = null ) {
+	$const = arabook_secret_constant( $key );
+	if ( $const && defined( $const ) ) {
+		return trim( (string) constant( $const ) );
+	}
+	if ( is_array( $settings ) ) {
+		return trim( (string) ( $settings[ $key ] ?? '' ) );
+	}
+	return trim( (string) arabook_get_option( $key, '' ) );
+}
+
+/**
+ * یکسان‌سازی شماره همراه ایران به قالب 09xxxxxxxxx؛ در صورت نامعتبر بودن رشته خالی.
+ *
+ * ورودی‌های پذیرفته: ۰۹۱۲…، 912…، +98912…، 0098912… (با ارقام فارسی/عربی و فاصله یا خط تیره).
+ *
+ * @param string $mobile شماره.
+ * @return string
+ */
+function arabook_normalize_mobile( $mobile ) {
+	$mobile = preg_replace( '/\D/', '', arabook_to_latin_digits( (string) $mobile ) );
+	if ( 0 === strpos( $mobile, '0098' ) ) {
+		$mobile = substr( $mobile, 4 );
+	} elseif ( 0 === strpos( $mobile, '98' ) && 12 === strlen( $mobile ) ) {
+		$mobile = substr( $mobile, 2 );
+	}
+	if ( 10 === strlen( $mobile ) && '9' === $mobile[0] ) {
+		$mobile = '0' . $mobile;
+	}
+	return preg_match( '/^09\d{9}$/', $mobile ) ? $mobile : '';
 }
