@@ -1,0 +1,16 @@
+/* استایل ویرایشگر بلوک — هماهنگ با فرانت */
+@font-face {
+	font-family: "Vazirmatn";
+	src: url("../fonts/vazirmatn-variable.woff2") format("woff2");
+	font-weight: 100 900;
+	font-display: swap;
+}
+body, .editor-styles-wrapper {
+	font-family: "Vazirmatn", Tahoma, sans-serif;
+	color: #403f38;
+	background: #f3ede2;
+	line-height: 1.85;
+}
+.editor-styles-wrapper a { color: #315c65; }
+.editor-styles-wrapper h1, .editor-styles-wrapper h2, .editor-styles-wrapper h3 { font-weight: 700; line-height: 1.45; }
+.editor-styles-wrapper details { padding: .75rem 1rem; border: 1px solid #dcd2bf; border-radius: 10px; background: #fbf8f2; }

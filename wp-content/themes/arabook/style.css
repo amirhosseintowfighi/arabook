@@ -1,0 +1,19 @@
+/*
+Theme Name:        AraBook — آرابوک
+Theme URI:         https://github.com/amirhosseintowfighi/arabook
+Author:            AraBook
+Description:       قالب اختصاصی، راست‌چین و واکنش‌گرای فروشگاه کتاب چاپی و صوتی آرابوک؛ سازگار با ووکامرس و المنتور. داده‌های کتاب در افزونه همراه «آرابوک — هسته فروشگاه» نگهداری می‌شوند.
+Version:           1.0.0
+Requires at least: 6.5
+Tested up to:      7.2
+Requires PHP:      8.1
+License:           GNU General Public License v2 or later
+License URI:       https://www.gnu.org/licenses/gpl-2.0.html
+Text Domain:       arabook
+Domain Path:       /languages
+Tags:              e-commerce, rtl-language-support, custom-logo, custom-menu, featured-images, threaded-comments, translation-ready, accessibility-ready, block-styles, wide-blocks
+WC requires at least: 9.0
+WC tested up to:   11.4
+*/
+
+/* استایل‌های اصلی در assets/css/main.css قرار دارند. این فایل فقط سربرگ قالب است. */

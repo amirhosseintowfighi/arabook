@@ -1,0 +1,81 @@
+/* پنل «اطلاعات کتاب» در ویرایش محصول */
+#woocommerce-product-data ul.wc-tabs li.arabook_book_options a::before {
+	content: "\f330"; /* dashicons-book */
+}
+.arabook-book-panel .arabook-group-title {
+	margin: 0;
+	padding: 12px 12px 0;
+	font-size: 13px;
+	color: #315c65;
+}
+.arabook-book-panel fieldset.form-field {
+	padding: 5px 20px 5px 162px;
+	margin: 9px 0;
+	border: 0;
+}
+html[dir="rtl"] .arabook-book-panel fieldset.form-field {
+	padding: 5px 162px 5px 20px;
+}
+.arabook-book-panel fieldset.form-field legend {
+	float: left;
+	width: 150px;
+	margin: 0 -150px 0 0;
+	padding: 0;
+	font-weight: 400;
+}
+html[dir="rtl"] .arabook-book-panel fieldset.form-field legend {
+	float: right;
+	margin: 0 -150px 0 0;
+}
+.arabook-book-panel fieldset.form-field label {
+	display: inline-block;
+	float: none;
+	width: auto;
+	margin: 0 0 0 1.5em;
+}
+.arabook-book-panel fieldset .description {
+	display: block;
+	margin-top: 4px;
+}
+.arabook-book-panel .arabook-note {
+	color: #50575e;
+	font-style: normal;
+}
+.arabook-book-panel .arabook-sample-name {
+	display: inline-block;
+	min-width: 120px;
+	margin-inline-end: 8px;
+	font-family: monospace;
+	direction: ltr;
+}
+.arabook-book-panel .arabook-sample-field .description {
+	display: block;
+	margin: 6px 0 0;
+}
+.arabook-book-panel .arabook-chapters {
+	width: calc(100% - 24px);
+	margin: 8px 12px;
+}
+.arabook-book-panel .arabook-chapters input[type="number"] {
+	width: 90px;
+}
+.arabook-book-panel .arabook-col-order {
+	width: 32px;
+	text-align: center;
+}
+.arabook-book-panel .arabook-col-min {
+	width: 110px;
+}
+.arabook-book-panel .arabook-col-actions {
+	width: 120px;
+	white-space: nowrap;
+}
+.arabook-book-panel .arabook-col-actions .button-link {
+	margin-inline-end: 6px;
+}
+.arabook-book-panel .arabook-chapters-actions {
+	padding: 0 12px 12px;
+}
+.arabook-book-panel .arabook-chapters-actions .description {
+	margin-inline-start: 8px;
+}
