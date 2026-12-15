@@ -179,3 +179,25 @@ function arabook_copyright_text() {
 	}
 	return str_replace( '{year}', $year, $text );
 }
+
+/**
+ * سطر اعتبار طراحی و توسعه در پایین پانوشت.
+ *
+ * خروجی را می‌توان با فیلتر arabook_footer_credit تغییر داد یا با برگرداندن رشته خالی حذف کرد.
+ *
+ * @return string HTML امن.
+ */
+function arabook_footer_credit() {
+	$credit = sprintf(
+		/* translators: 1: نماد قلب، 2: پیوند ویرگول. */
+		esc_html__( 'طراحی و توسعه، سطر به سطر با %1$s به قلم %2$s', 'arabook' ),
+		'<span class="ab-footer__heart" role="img" aria-label="' . esc_attr__( 'عشق', 'arabook' ) . '">❤️</span>',
+		'<a href="' . esc_url( 'https://virgule.studio' ) . '" lang="fa">' . esc_html__( 'ویرگول', 'arabook' ) . '</a>'
+	);
+	/**
+	 * فیلتر سطر اعتبار پانوشت.
+	 *
+	 * @param string $credit HTML.
+	 */
+	return (string) apply_filters( 'arabook_footer_credit', $credit );
+}

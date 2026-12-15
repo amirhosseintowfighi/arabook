@@ -17,9 +17,14 @@ $arabook_enamad = $arabook_core ? \AraBook\Core\Store_Info::render_enamad() : ''
 ?>
 <footer class="ab-footer">
 	<?php if ( get_theme_mod( 'arabook_footer_illustration', true ) ) : ?>
-		<svg class="ab-footer__sky" viewBox="0 0 1200 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
-			<g fill="none" stroke="currentColor" stroke-width="1" opacity=".5"><path d="M140 30 210 70 260 40 330 84"/><path d="M880 24 930 60 1010 46 1060 88"/></g>
-			<g fill="currentColor"><circle cx="140" cy="30" r="2.5"/><circle cx="210" cy="70" r="2"/><circle cx="260" cy="40" r="2.5"/><circle cx="330" cy="84" r="2"/><circle cx="880" cy="24" r="2.5"/><circle cx="930" cy="60" r="2"/><circle cx="1010" cy="46" r="2.5"/><circle cx="1060" cy="88" r="2"/><circle cx="520" cy="30" r="1.4"/><circle cx="640" cy="80" r="1.4"/><circle cx="740" cy="40" r="1.4"/><circle cx="420" cy="96" r="1.2"/></g>
+		<svg class="ab-footer__horizon" viewBox="0 0 1440 180" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+			<path d="M0 110C160 70 300 80 450 104S760 140 930 100 1240 50 1440 86V180H0Z" fill="#85845f" opacity=".45"/>
+			<path d="M0 132C200 100 380 110 560 132S900 160 1100 126 1330 100 1440 112V180H0Z" fill="#526653" opacity=".8"/>
+			<path d="M0 156C240 136 480 146 720 160S1200 170 1440 150V180H0Z" fill="#1f3a40"/>
+		</svg>
+		<svg class="ab-footer__stars" viewBox="0 0 1200 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+				<g fill="none" stroke="#d6b88c" stroke-width="1" opacity=".55"><path d="M140 30 210 70 260 40 330 84"/><path d="M880 24 930 60 1010 46 1060 88"/></g>
+			<g fill="#e9e0d0"><circle cx="140" cy="30" r="2.4"/><circle cx="210" cy="70" r="2"/><circle cx="260" cy="40" r="2.4"/><circle cx="330" cy="84" r="2"/><circle cx="880" cy="24" r="2.4"/><circle cx="930" cy="60" r="2"/><circle cx="1010" cy="46" r="2.4"/><circle cx="1060" cy="88" r="2"/><circle cx="520" cy="30" r="1.2" opacity=".6"/><circle cx="640" cy="80" r="1.2" opacity=".6"/><circle cx="740" cy="40" r="1.2" opacity=".6"/><circle cx="420" cy="96" r="1" opacity=".5"/></g>
 		</svg>
 	<?php endif; ?>
 	<div class="ab-container ab-footer__grid">
@@ -78,6 +83,10 @@ $arabook_enamad = $arabook_core ? \AraBook\Core\Store_Info::render_enamad() : ''
 	<div class="ab-footer__bottom">
 		<div class="ab-container">
 			<p class="ab-footer__copyright"><?php echo esc_html( arabook_copyright_text() ); ?></p>
+			<?php $arabook_credit = arabook_footer_credit(); ?>
+			<?php if ( '' !== $arabook_credit ) : ?>
+				<p class="ab-footer__credit"><?php echo wp_kses( $arabook_credit, array( 'a' => array( 'href' => true, 'lang' => true, 'rel' => true ), 'span' => array( 'class' => true, 'role' => true, 'aria-label' => true ) ) ); ?></p>
+			<?php endif; ?>
 		</div>
 	</div>
 </footer>

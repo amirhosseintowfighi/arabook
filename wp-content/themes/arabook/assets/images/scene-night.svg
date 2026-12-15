@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+	<!-- آرابوک: صحنه شب — صورت فلکی «آرا» (مجمره) بالای کتاب باز روی تپه‌ها. تصویر برداری، بدون متن. -->
+	<defs>
+		<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+			<stop offset="0" stop-color="#1e3a40"/>
+			<stop offset=".55" stop-color="#315c65"/>
+			<stop offset="1" stop-color="#4d6a62"/>
+		</linearGradient>
+		<radialGradient id="moonGlow" cx=".5" cy=".5" r=".5">
+			<stop offset="0" stop-color="#e9e0d0" stop-opacity=".45"/>
+			<stop offset=".35" stop-color="#d6b88c" stop-opacity=".16"/>
+			<stop offset="1" stop-color="#d6b88c" stop-opacity="0"/>
+		</radialGradient>
+		<radialGradient id="bookGlow" cx=".5" cy=".5" r=".5">
+			<stop offset="0" stop-color="#f3e2bf" stop-opacity=".75"/>
+			<stop offset=".4" stop-color="#d6b88c" stop-opacity=".25"/>
+			<stop offset="1" stop-color="#d6b88c" stop-opacity="0"/>
+		</radialGradient>
+		<linearGradient id="beam" x1="0" y1="1" x2="0" y2="0">
+			<stop offset="0" stop-color="#f3e2bf" stop-opacity=".45"/>
+			<stop offset="1" stop-color="#f3e2bf" stop-opacity="0"/>
+		</linearGradient>
+		<linearGradient id="pageL" x1="0" y1="0" x2="1" y2="0">
+			<stop offset="0" stop-color="#e9e0d0"/>
+			<stop offset="1" stop-color="#fbf6ea"/>
+		</linearGradient>
+		<linearGradient id="pageR" x1="1" y1="0" x2="0" y2="0">
+			<stop offset="0" stop-color="#ddd1ba"/>
+			<stop offset="1" stop-color="#f6efdf"/>
+		</linearGradient>
+	</defs>
+
+	<rect width="1600" height="900" fill="url(#sky)"/>
+
+	<!-- ستاره‌های پراکنده -->
+	<g fill="#e9e0d0">
+		<circle cx="90" cy="70" r="1.4" opacity=".7"/><circle cx="180" cy="160" r="1" opacity=".5"/><circle cx="260" cy="48" r="1.6" opacity=".8"/>
+		<circle cx="520" cy="90" r="1.1" opacity=".6"/><circle cx="610" cy="40" r="1.5" opacity=".8"/><circle cx="700" cy="150" r="1" opacity=".5"/>
+		<circle cx="820" cy="70" r="1.3" opacity=".7"/><circle cx="930" cy="130" r="1" opacity=".5"/><circle cx="1010" cy="40" r="1.6" opacity=".8"/>
+		<circle cx="1120" cy="110" r="1.1" opacity=".6"/><circle cx="1240" cy="60" r="1.4" opacity=".7"/><circle cx="1330" cy="170" r="1" opacity=".5"/>
+		<circle cx="1440" cy="80" r="1.5" opacity=".8"/><circle cx="1540" cy="140" r="1.1" opacity=".6"/><circle cx="1500" cy="250" r="1" opacity=".4"/>
+		<circle cx="1180" cy="260" r="1.2" opacity=".5"/><circle cx="980" cy="290" r="1" opacity=".4"/><circle cx="760" cy="250" r="1.3" opacity=".5"/>
+		<circle cx="60" cy="300" r="1" opacity=".4"/><circle cx="150" cy="380" r="1.2" opacity=".4"/><circle cx="1380" cy="330" r="1.1" opacity=".4"/>
+	</g>
+
+	<!-- ماه و هاله -->
+	<circle cx="250" cy="250" r="230" fill="url(#moonGlow)"/>
+	<circle cx="250" cy="250" r="62" fill="#efe6d4"/>
+	<circle cx="228" cy="236" r="9" fill="#e2d6bf" opacity=".8"/>
+	<circle cx="270" cy="272" r="13" fill="#e2d6bf" opacity=".6"/>
+	<circle cx="262" cy="222" r="5" fill="#e2d6bf" opacity=".7"/>
+
+	<!-- صورت فلکی آرا (مجمره) -->
+	<g fill="none" stroke="#d6b88c" stroke-width="1.6" stroke-linecap="round" opacity=".8">
+		<path d="M520 150 600 205 585 300 490 290 520 150"/>
+		<path d="M600 205 690 175"/>
+		<path d="M585 300 640 380"/>
+		<path d="M490 290 455 370"/>
+	</g>
+	<g fill="#f0d9aa">
+		<circle cx="520" cy="150" r="4.2"/><circle cx="600" cy="205" r="5"/><circle cx="585" cy="300" r="4.4"/>
+		<circle cx="490" cy="290" r="3.8"/><circle cx="690" cy="175" r="3.4"/><circle cx="640" cy="380" r="3.6"/><circle cx="455" cy="370" r="3.4"/>
+	</g>
+	<path d="M600 186l4 15 15 4-15 4-4 15-4-15-15-4 15-4z" fill="#fbf1da" opacity=".9"/>
+
+	<!-- پرتو نور از کتاب به سوی صورت فلکی -->
+	<path d="M520 690 470 360 700 360 640 690z" fill="url(#beam)" opacity=".55"/>
+
+	<!-- تپه‌ها -->
+	<path d="M0 600C180 540 330 560 470 600S760 650 930 590 1260 520 1600 580V900H0Z" fill="#85845f" opacity=".55"/>
+	<path d="M0 670C200 620 380 640 560 690S900 720 1100 660 1420 610 1600 650V900H0Z" fill="#526653"/>
+	<path d="M0 760C240 720 420 740 600 770S980 800 1200 750 1480 720 1600 740V900H0Z" fill="#3f5141"/>
+	<path d="M0 840C260 810 520 830 800 850S1300 860 1600 830V900H0Z" fill="#2f3d31"/>
+
+	<!-- کتاب باز -->
+	<ellipse cx="580" cy="700" rx="230" ry="80" fill="url(#bookGlow)"/>
+	<g>
+		<path d="M440 700c48-26 96-30 140-8v26c-44-20-92-17-140 8z" fill="#2f3d31" opacity=".35"/>
+		<path d="M450 690c45-30 92-34 130-12v30c-38-20-84-17-130 12z" fill="url(#pageL)"/>
+		<path d="M710 690c-45-30-92-34-130-12v30c38-20 84-17 130 12z" fill="url(#pageR)"/>
+		<path d="M580 678v30" stroke="#a89c82" stroke-width="1.4"/>
+		<g fill="none" stroke="#c5b99f" stroke-width="1.3" stroke-linecap="round" opacity=".9">
+			<path d="M472 690c32-18 62-20 92-10"/><path d="M478 698c30-16 58-18 86-9"/>
+			<path d="M688 690c-32-18-62-20-92-10"/><path d="M682 698c-30-16-58-18-86-9"/>
+		</g>
+		<path d="M446 700c46-26 92-28 134-6 42-22 88-20 134 6v10c-46-24-92-26-134-4-42-22-88-20-134 4z" fill="#a66f53"/>
+	</g>
+
+	<!-- برگ‌های کاغذی پرنده -->
+	<g fill="#e9e0d0" opacity=".85">
+		<path d="M760 470l26-10-8 18z"/><path d="M830 420l20-8-6 14z" opacity=".7"/><path d="M890 380l14-6-4 10z" opacity=".5"/>
+	</g>
+
+	<!-- گیاهان ساده جلوی صحنه -->
+	<g fill="none" stroke="#85845f" stroke-width="2" stroke-linecap="round" opacity=".7">
+		<path d="M200 850c0-30 6-52 18-70"/><path d="M212 852c6-24 18-40 34-52"/><path d="M190 852c-6-22-16-36-30-46"/>
+		<path d="M1380 830c0-28 6-48 16-64"/><path d="M1392 832c6-22 16-36 30-46"/>
+	</g>
+</svg>

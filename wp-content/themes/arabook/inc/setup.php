@@ -135,6 +135,17 @@ function arabook_fallback_favicon() {
 add_action( 'wp_head', 'arabook_fallback_favicon', 99 );
 
 /**
+ * لوگوی قالب به‌عنوان تصویر پیش‌فرض اشتراک‌گذاری (og:image) وقتی تصویر دیگری نیست.
+ *
+ * @param string $img نشانی تصویر.
+ * @return string
+ */
+function arabook_default_og_image( $img ) {
+	return $img ? $img : ARABOOK_THEME_URI . '/assets/images/arabook-logo.webp';
+}
+add_filter( 'arabook_og_image', 'arabook_default_og_image' );
+
+/**
  * رنگ نوار مرورگر موبایل.
  */
 function arabook_theme_color() {

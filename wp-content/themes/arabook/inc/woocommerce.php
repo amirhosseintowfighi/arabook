@@ -278,3 +278,22 @@ function arabook_quantity_args( $args ) {
 	return $args;
 }
 add_filter( 'woocommerce_quantity_input_args', 'arabook_quantity_args' );
+
+/**
+ * توضیح پنهان دکمه «افزودن به سبد» وقتی خالی است حذف می‌شود.
+ *
+ * ووکامرس برای هر دکمه یک span با شناسه ثابت woocommerce_loop_add_to_cart_link_describedby_{ID} می‌سازد،
+ * حتی وقتی متنش خالی است؛ اگر یک کتاب در دو بخش صفحه نخست بیاید، شناسه تکراری می‌شود (خطای HTML و دسترس‌پذیری).
+ *
+ * @param array       $args    آرگومان‌ها.
+ * @param \WC_Product $product محصول.
+ * @return array
+ */
+function arabook_loop_add_to_cart_args( $args, $product ) {
+	unset( $product );
+	if ( isset( $args['aria-describedby_text'] ) && '' === trim( (string) $args['aria-describedby_text'] ) ) {
+		unset( $args['aria-describedby_text'] );
+	}
+	return $args;
+}
+add_filter( 'woocommerce_loop_add_to_cart_args', 'arabook_loop_add_to_cart_args', 20, 2 );
