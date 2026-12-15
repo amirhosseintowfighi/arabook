@@ -35,6 +35,33 @@ class Checkout {
 		add_filter( 'woocommerce_process_myaccount_field_billing_phone', array( $this, 'normalize_digits' ) );
 		add_filter( 'woocommerce_process_myaccount_field_billing_postcode', array( $this, 'normalize_digits' ) );
 		add_filter( 'woocommerce_process_myaccount_field_shipping_postcode', array( $this, 'normalize_digits' ) );
+		add_filter( 'pre_render_block', array( $this, 'classic_cart_checkout' ), 10, 2 );
+	}
+
+	/**
+	 * بلوک‌های سبد و تسویه ووکامرس را با نسخه کلاسیک (شورت‌کد) نمایش می‌دهد.
+	 *
+	 * ووکامرس در نصب‌های تازه صفحه سبد و تسویه را با بلوک می‌سازد. اعتبارسنجی تلفن و کدپستی ایران
+	 * (هوک‌های woocommerce_checkout_*) و طراحی قالب فقط روی نسخه کلاسیک اجرا می‌شوند؛ بنابراین
+	 * تا وقتی تنظیم «سبد و تسویه کلاسیک» روشن است، محتوای صفحه دست نمی‌خورد و فقط خروجی عوض می‌شود.
+	 *
+	 * @param string|null $pre   خروجی پیش‌فرض (null یعنی رندر عادی).
+	 * @param array       $block بلوک.
+	 * @return string|null
+	 */
+	public function classic_cart_checkout( $pre, $block ) {
+		if ( null !== $pre || is_admin() || wp_is_json_request() || ! arabook_get_option( 'classic_cart_checkout', 1 ) ) {
+			return $pre;
+		}
+		$map = array(
+			'woocommerce/cart'     => 'woocommerce_cart',
+			'woocommerce/checkout' => 'woocommerce_checkout',
+		);
+		$name = isset( $block['blockName'] ) ? $block['blockName'] : '';
+		if ( ! isset( $map[ $name ] ) ) {
+			return $pre;
+		}
+		return do_shortcode( '[' . $map[ $name ] . ']' );
 	}
 
 	/**
