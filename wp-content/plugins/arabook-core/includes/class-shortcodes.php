@@ -169,8 +169,8 @@ class Shortcodes {
 			unset( $query['exclude'] );
 		} else {
 			$query['parent']   = 0;
-			$query['orderby']  = 'meta_value_num';
-			$query['meta_key'] = 'order'; // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- ترتیب استاندارد ووکامرس.
+			// ترتیب کشیدن‌ورهاکردن ووکامرس؛ برخلاف meta_key، دسته‌های بدون متای order (مثلاً درون‌ریزی‌شده) را حذف نمی‌کند.
+			$query['orderby'] = 'menu_order';
 		}
 		$terms = get_terms( $query );
 		if ( is_wp_error( $terms ) || ! $terms ) {

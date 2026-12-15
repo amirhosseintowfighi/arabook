@@ -31,6 +31,7 @@ class Checkout {
 		}
 		add_action( 'woocommerce_after_checkout_validation', array( $this, 'validate' ), 10, 2 );
 		add_filter( 'woocommerce_checkout_fields', array( $this, 'fields' ), 20 );
+		add_filter( 'woocommerce_default_address_fields', array( $this, 'require_phone' ), 20 );
 		add_filter( 'woocommerce_process_myaccount_field_billing_phone', array( $this, 'normalize_digits' ) );
 		add_filter( 'woocommerce_process_myaccount_field_billing_postcode', array( $this, 'normalize_digits' ) );
 		add_filter( 'woocommerce_process_myaccount_field_shipping_postcode', array( $this, 'normalize_digits' ) );
@@ -87,6 +88,21 @@ class Checkout {
 		$phone = preg_replace( '/[\s\-()]/', '', arabook_to_latin_digits( (string) $phone ) );
 		$phone = preg_replace( '/^(\+98|0098)/', '0', $phone );
 		return (bool) preg_match( '/^0(9\d{9}|[1-8]\d{9})$/', $phone );
+	}
+
+	/**
+	 * الزامی کردن تلفن در فیلدهای پیش‌فرض نشانی (مبنای اسکریپت سمت مرورگر ووکامرس).
+	 *
+	 * @param array $fields فیلدهای پیش‌فرض.
+	 * @return array
+	 */
+	public function require_phone( $fields ) {
+		// اسکریپت address-i18n ووکامرس «الزامی بودن» فیلدها را از همین فیلدهای پیش‌فرض می‌خواند؛
+		// بدون این، تلفن در صفحه «(اختیاری)» نمایش داده می‌شد. اگر مدیر تلفن را «پنهان» کرده باشد، فیلدی وجود ندارد.
+		if ( isset( $fields['phone'] ) ) {
+			$fields['phone']['required'] = true;
+		}
+		return $fields;
 	}
 
 	/**
