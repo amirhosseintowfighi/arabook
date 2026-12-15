@@ -897,10 +897,11 @@ input[type="submit"]:hover, .wp-element-button:hover,
 .woocommerce .widget_price_filter .price_slider_amount .button { float: none; min-height: 38px; font-size: .85rem; }
 
 /* صفحه محصول */
-.woocommerce div.product { display: grid; grid-template-columns: 1fr; gap: 2rem; margin-top: 1rem; }
+.woocommerce div.product { display: grid; grid-template-columns: 1fr; gap: 2rem; margin-top: 1rem; position: relative; }
+/* نشان «تخفیف» روی گوشه بالای جلد (ستون اول در RTL)، دور از دکمه بزرگ‌نمایی */
+.woocommerce div.product > span.onsale { inset-inline-start: 1.1rem; inset-inline-end: auto; z-index: 2; }
 @media (min-width: 900px) {
 	.woocommerce div.product { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 3rem; align-items: start; }
-	.woocommerce div.product .woocommerce-product-gallery { position: sticky; top: calc(var(--ab-header-h) + 70px); }
 	.woocommerce div.product > .woocommerce-tabs, .woocommerce div.product > .related, .woocommerce div.product > .upsells, .woocommerce div.product > .woocommerce-notices-wrapper { grid-column: 1 / -1; }
 }
 .woocommerce div.product div.images, .woocommerce div.product div.summary { width: auto !important; float: none !important; margin: 0 !important; }
