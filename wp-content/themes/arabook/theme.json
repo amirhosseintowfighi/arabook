@@ -1,0 +1,42 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/theme.json",
+	"version": 3,
+	"settings": {
+		"appearanceTools": false,
+		"color": {
+			"custom": true,
+			"customGradient": false,
+			"defaultGradients": false,
+			"defaultPalette": false,
+			"palette": [
+				{ "slug": "cream", "name": "کرم گرم", "color": "#E9E0D0" },
+				{ "slug": "beige", "name": "بژ ملایم", "color": "#C5B99F" },
+				{ "slug": "olive", "name": "سبز زیتونی", "color": "#85845F" },
+				{ "slug": "cedar", "name": "سبز سدری", "color": "#526653" },
+				{ "slug": "petrol", "name": "آبی نفتی", "color": "#315C65" },
+				{ "slug": "terracotta", "name": "تراکوتا", "color": "#A66F53" },
+				{ "slug": "gold", "name": "طلایی ملایم", "color": "#D6B88C" },
+				{ "slug": "charcoal", "name": "زغالی", "color": "#403F38" },
+				{ "slug": "paper", "name": "کاغذی", "color": "#FBF8F2" }
+			]
+		},
+		"layout": {
+			"contentSize": "780px",
+			"wideSize": "1240px"
+		},
+		"typography": {
+			"customFontSize": true,
+			"dropCap": false,
+			"fontFamilies": [
+				{
+					"slug": "vazirmatn",
+					"name": "Vazirmatn",
+					"fontFamily": "\"Vazirmatn\", Tahoma, sans-serif"
+				}
+			]
+		},
+		"spacing": {
+			"units": [ "px", "rem", "%", "vw" ]
+		}
+	}
+}
