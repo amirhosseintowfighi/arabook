@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180">
+	<!-- آرابوک: کتاب باز و صورت فلکی (تزئینی) -->
+	<g fill="none" stroke="#c9a46a" stroke-width="1.6" stroke-linecap="round" opacity=".85">
+		<path d="M120 22 96 62l26 18 20-26 30 22"/><path d="M122 80l14 24"/>
+	</g>
+	<g fill="#c9a46a">
+		<path d="M120 12l2.6 6.4 6.4 2.6-6.4 2.6-2.6 6.4-2.6-6.4-6.4-2.6 6.4-2.6z"/>
+		<circle cx="96" cy="62" r="3"/><circle cx="122" cy="80" r="3"/><circle cx="142" cy="54" r="2.6"/><circle cx="172" cy="76" r="3.4"/><circle cx="136" cy="104" r="2.6"/>
+		<circle cx="70" cy="40" r="1.6"/><circle cx="190" cy="36" r="1.6"/><circle cx="60" cy="88" r="1.4"/><circle cx="196" cy="100" r="1.4"/>
+	</g>
+	<path d="M30 140c30-14 60-14 90 2 30-16 60-16 90-2v12c-30-12-60-12-90 4-30-16-60-16-90-4z" fill="#526653"/>
+	<path d="M38 134c27-12 54-11 82 3V150c-28-14-55-15-82-3z" fill="#e9e0d0"/>
+	<path d="M202 134c-27-12-54-11-82 3V150c28-14 55-15 82-3z" fill="#f6efdf"/>
+	<path d="M46 128c25-10 50-9 74 3M194 128c-25-10-50-9-74 3" stroke="#a66f53" stroke-width="3" fill="none" stroke-linecap="round"/>
+</svg>
