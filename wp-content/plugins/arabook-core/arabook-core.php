@@ -7,7 +7,8 @@
  * Requires at least: 6.5
  * Requires PHP:      8.1
  * Requires Plugins:  woocommerce
- * Author:            AraBook
+ * Author:            Virgule Studio
+ * Author URI:        https://virgule.studio
  * License:           GPL-2.0-or-later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain:       arabook-core
