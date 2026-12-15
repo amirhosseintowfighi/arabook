@@ -20,6 +20,22 @@ $arabook_account    = $arabook_has_wc ? wc_get_page_permalink( 'myaccount' ) : w
 
 		<?php arabook_site_branding(); ?>
 
+		<?php if ( has_nav_menu( 'primary' ) ) : ?>
+			<nav class="ab-nav" aria-label="<?php esc_attr_e( 'منوی اصلی', 'arabook' ); ?>">
+				<?php
+				wp_nav_menu(
+					array(
+						'theme_location' => 'primary',
+						'container'      => false,
+						'menu_class'     => 'ab-menu',
+						'depth'          => 2,
+						'fallback_cb'    => false,
+					)
+				);
+				?>
+			</nav>
+		<?php endif; ?>
+
 		<?php if ( $arabook_has_search ) : ?>
 			<div class="ab-header__search"><?php arabook_search_form( 'ab-header-search' ); ?></div>
 		<?php endif; ?>
@@ -36,24 +52,6 @@ $arabook_account    = $arabook_has_wc ? wc_get_page_permalink( 'myaccount' ) : w
 			?>
 		</div>
 	</div>
-
-	<?php if ( has_nav_menu( 'primary' ) ) : ?>
-		<nav class="ab-nav" aria-label="<?php esc_attr_e( 'منوی اصلی', 'arabook' ); ?>">
-			<div class="ab-container">
-				<?php
-				wp_nav_menu(
-					array(
-						'theme_location' => 'primary',
-						'container'      => false,
-						'menu_class'     => 'ab-menu',
-						'depth'          => 2,
-						'fallback_cb'    => false,
-					)
-				);
-				?>
-			</div>
-		</nav>
-	<?php endif; ?>
 
 	<?php if ( $arabook_has_search ) : ?>
 		<div class="ab-container ab-header__search-mobile"><?php arabook_search_form( 'ab-header-search-m' ); ?></div>
