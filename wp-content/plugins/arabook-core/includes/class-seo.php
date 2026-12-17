@@ -154,7 +154,7 @@ class Seo {
 	}
 
 	/**
-	 * عنوان صفحه نخست: نام سایت + شعار، یا نام سایت + «کتاب چاپی و صوتی».
+	 * عنوان صفحه نخست: نام سایت + شعار، یا نام سایت + «کتاب و کتاب صوتی».
 	 *
 	 * @param array $parts بخش‌های عنوان.
 	 * @return array
@@ -164,7 +164,7 @@ class Seo {
 			return $parts;
 		}
 		if ( empty( $parts['tagline'] ) ) {
-			$parts['tagline'] = __( 'فروشگاه کتاب چاپی و کتاب صوتی', 'arabook-core' );
+			$parts['tagline'] = __( 'فروشگاه کتاب و کتاب صوتی', 'arabook-core' );
 		}
 		return $parts;
 	}
@@ -241,7 +241,7 @@ class Seo {
 			$desc = $shop ? ( $shop->post_excerpt ? $shop->post_excerpt : $shop->post_content ) : '';
 			if ( ! trim( wp_strip_all_tags( strip_shortcodes( (string) $desc ) ) ) ) {
 				/* translators: %s: نام سایت. */
-				$desc = sprintf( __( 'خرید کتاب چاپی و کتاب صوتی از %s؛ فهرست همه کتاب‌ها با امکان جست‌وجو، پالایش بر اساس قالب و مرتب‌سازی.', 'arabook-core' ), get_bloginfo( 'name' ) );
+				$desc = sprintf( __( 'خرید کتاب و کتاب صوتی از %s؛ فهرست همه کتاب‌ها با امکان جست‌وجو، پالایش بر اساس قالب و مرتب‌سازی.', 'arabook-core' ), get_bloginfo( 'name' ) );
 			}
 		} elseif ( is_category() || is_tag() || is_tax() ) {
 			$term = get_queried_object();

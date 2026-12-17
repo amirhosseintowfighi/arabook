@@ -145,7 +145,7 @@ class Product_Data {
 		echo '<label for="arabook-filter-format" class="screen-reader-text">' . esc_html__( 'فیلتر بر اساس نوع کتاب', 'arabook-core' ) . '</label>';
 		echo '<select name="book_format" id="arabook-filter-format">';
 		echo '<option value="">' . esc_html__( 'همه انواع کتاب', 'arabook-core' ) . '</option>';
-		echo '<option value="printed" ' . selected( $current, 'printed', false ) . '>' . esc_html__( 'کتاب چاپی', 'arabook-core' ) . '</option>';
+		echo '<option value="printed" ' . selected( $current, 'printed', false ) . '>' . esc_html__( 'کتاب', 'arabook-core' ) . '</option>';
 		echo '<option value="audio" ' . selected( $current, 'audio', false ) . '>' . esc_html__( 'کتاب صوتی', 'arabook-core' ) . '</option>';
 		echo '</select>';
 	}
@@ -174,9 +174,9 @@ class Product_Data {
 			<div class="options_group">
 				<fieldset class="form-field arabook-type-field">
 					<legend><?php esc_html_e( 'نوع کتاب', 'arabook-core' ); ?> <span class="required" aria-hidden="true">*</span></legend>
-					<label><input type="radio" name="arabook_book_type" value="printed" <?php checked( $type, 'printed' ); ?> required> <?php esc_html_e( 'کتاب چاپی', 'arabook-core' ); ?></label>
+					<label><input type="radio" name="arabook_book_type" value="printed" <?php checked( $type, 'printed' ); ?> required> <?php esc_html_e( 'کتاب', 'arabook-core' ); ?></label>
 					<label><input type="radio" name="arabook_book_type" value="audio" <?php checked( $type, 'audio' ); ?>> <?php esc_html_e( 'کتاب صوتی', 'arabook-core' ); ?></label>
-					<span class="description"><?php esc_html_e( 'کتاب صوتی به‌طور خودکار «مجازی» (بدون ارسال پستی) و کتاب چاپی «فیزیکی» ذخیره می‌شود.', 'arabook-core' ); ?></span>
+					<span class="description"><?php esc_html_e( 'کتاب صوتی به‌طور خودکار «مجازی» (بدون ارسال پستی) و کتاب «فیزیکی» ذخیره می‌شود.', 'arabook-core' ); ?></span>
 				</fieldset>
 				<p class="form-field arabook-note">
 					<?php esc_html_e( 'نویسنده‌ها را در جعبه «نویسنده(ها)» در ستون کناری وارد کنید. جلد کتاب همان «تصویر محصول» است و قیمت در تب «همگانی».', 'arabook-core' ); ?>
@@ -215,7 +215,7 @@ class Product_Data {
 			</div>
 
 			<div class="options_group arabook-show-printed">
-				<h4 class="arabook-group-title"><?php esc_html_e( 'مشخصات کتاب چاپی', 'arabook-core' ); ?></h4>
+				<h4 class="arabook-group-title"><?php esc_html_e( 'مشخصات کتاب', 'arabook-core' ); ?></h4>
 				<?php
 				woocommerce_wp_text_input(
 					array(
@@ -427,7 +427,7 @@ class Product_Data {
 			wp_set_object_terms( $product->get_id(), $type, 'book_format', false );
 		} else {
 			$type     = arabook_get_book_type( $product->get_id() );
-			$errors[] = __( 'نوع کتاب (چاپی یا صوتی) انتخاب نشده است.', 'arabook-core' );
+			$errors[] = __( 'نوع کتاب («کتاب» یا «کتاب صوتی») انتخاب نشده است.', 'arabook-core' );
 		}
 
 		// فیلدهای مشترک.
@@ -441,7 +441,7 @@ class Product_Data {
 		}
 		$product->update_meta_data( '_arabook_publish_year', $year ? $year : '' );
 
-		// کتاب چاپی.
+		// کتاب (نسخه چاپی).
 		$isbn = $this->text( $post, '_arabook_isbn', 20 );
 		$isbn = strtoupper( preg_replace( '/[^0-9Xx\-]/', '', arabook_to_latin_digits( $isbn ) ) );
 		if ( '' !== $isbn && ! arabook_is_valid_isbn( $isbn ) ) {

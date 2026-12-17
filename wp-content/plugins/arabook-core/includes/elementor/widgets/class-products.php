@@ -96,7 +96,7 @@ class Products extends Base {
 				'default' => '',
 				'options' => array(
 					''        => __( 'همه', 'arabook-core' ),
-					'printed' => __( 'فقط کتاب چاپی', 'arabook-core' ),
+					'printed' => __( 'فقط کتاب', 'arabook-core' ),
 					'audio'   => __( 'فقط کتاب صوتی', 'arabook-core' ),
 				),
 			)

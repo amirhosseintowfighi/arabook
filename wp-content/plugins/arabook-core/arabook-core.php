@@ -2,8 +2,8 @@
 /**
  * Plugin Name:       آرابوک — هسته فروشگاه (AraBook Core)
  * Plugin URI:        https://github.com/amirhosseintowfighi/arabook
- * Description:       نوع‌داده‌ها، فیلدهای کتاب چاپی و صوتی، تنظیمات فروشگاه، ابزارک‌های المنتور و یکپارچگی ووکامرس برای فروشگاه آرابوک. داده‌ها با تغییر قالب حفظ می‌شوند.
- * Version:           1.2.0
+ * Description:       نوع‌داده‌ها، فیلدهای کتاب و کتاب صوتی، تنظیمات فروشگاه، ابزارک‌های المنتور و یکپارچگی ووکامرس برای فروشگاه آرابوک. داده‌ها با تغییر قالب حفظ می‌شوند.
+ * Version:           1.2.1
  * Requires at least: 6.5
  * Requires PHP:      8.1
  * Requires Plugins:  woocommerce
@@ -21,7 +21,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'ARABOOK_CORE_VERSION', '1.2.0' );
+define( 'ARABOOK_CORE_VERSION', '1.2.1' );
 define( 'ARABOOK_CORE_FILE', __FILE__ );
 define( 'ARABOOK_CORE_DIR', plugin_dir_path( __FILE__ ) );
 define( 'ARABOOK_CORE_URL', plugin_dir_url( __FILE__ ) );
