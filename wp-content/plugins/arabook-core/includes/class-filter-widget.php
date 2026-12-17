@@ -25,7 +25,7 @@ class Filter_Widget extends \WP_Widget {
 			'arabook_format_filter',
 			__( 'آرابوک: فیلتر نوع کتاب', 'arabook-core' ),
 			array(
-				'description'                 => __( 'فیلتر محصولات بر اساس کتاب چاپی یا صوتی (فقط در صفحات فروشگاه).', 'arabook-core' ),
+				'description'                 => __( 'فیلتر محصولات بر اساس کتاب یا کتاب صوتی (فقط در صفحات فروشگاه).', 'arabook-core' ),
 				'customize_selective_refresh' => true,
 			)
 		);
@@ -50,7 +50,7 @@ class Filter_Widget extends \WP_Widget {
 		$base    = preg_replace( '#/page/\d+/?#', '/', $base );
 		$options = array(
 			''        => __( 'همه کتاب‌ها', 'arabook-core' ),
-			'printed' => __( 'کتاب چاپی', 'arabook-core' ),
+			'printed' => __( 'کتاب', 'arabook-core' ),
 			'audio'   => __( 'کتاب صوتی', 'arabook-core' ),
 		);
 		$title = ! empty( $instance['title'] ) ? $instance['title'] : __( 'نوع کتاب', 'arabook-core' );

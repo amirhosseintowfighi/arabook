@@ -141,17 +141,24 @@ class Taxonomies {
 	}
 
 	/**
-	 * ساخت دو اصطلاح ثابت «چاپی» و «صوتی».
+	 * ساخت دو اصطلاح ثابت «کتاب» (نامک printed) و «کتاب صوتی» (نامک audio).
 	 */
 	public function ensure_format_terms() {
 		$terms = array(
-			'printed' => __( 'کتاب چاپی', 'arabook-core' ),
+			'printed' => __( 'کتاب', 'arabook-core' ),
 			'audio'   => __( 'کتاب صوتی', 'arabook-core' ),
 		);
 		foreach ( $terms as $slug => $name ) {
 			if ( ! term_exists( $slug, 'book_format' ) ) {
 				wp_insert_term( $name, 'book_format', array( 'slug' => $slug ) );
 			}
+		}
+
+		// نام قدیمی «کتاب چاپی» به «کتاب» تغییر می‌کند؛ اگر مدیر نام را دستی عوض کرده باشد، دست نمی‌خورد.
+		// نامک (printed) و نشانی /format/printed/ ثابت می‌مانند.
+		$printed = get_term_by( 'slug', 'printed', 'book_format' );
+		if ( $printed && 'کتاب چاپی' === $printed->name ) {
+			wp_update_term( $printed->term_id, 'book_format', array( 'name' => $terms['printed'] ) );
 		}
 	}
 

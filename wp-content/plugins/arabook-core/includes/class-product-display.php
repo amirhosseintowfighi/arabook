@@ -113,7 +113,7 @@ class Product_Display {
 		if ( $type ) {
 			$rows['format'] = array(
 				'label' => __( 'نوع', 'arabook-core' ),
-				'value' => esc_html( 'audio' === $type ? __( 'کتاب صوتی', 'arabook-core' ) : __( 'کتاب چاپی', 'arabook-core' ) ),
+				'value' => esc_html( 'audio' === $type ? __( 'کتاب صوتی', 'arabook-core' ) : __( 'کتاب', 'arabook-core' ) ),
 			);
 		}
 		$authors = arabook_get_people_list( $id );
