@@ -26,7 +26,6 @@ function arabook_icon( $name, $size = 22 ) {
 		'filter'     => '<path d="M4 6h16M7 12h10M10 18h4"/>',
 		'headphones' => '<path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="5" height="7" rx="2"/><rect x="16" y="14" width="5" height="7" rx="2"/>',
 		'book'       => '<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2V5Z"/><path d="M4 19a2 2 0 0 1 2-2h13"/>',
-		'sparkle'    => '<path d="M12 3c.6 4.2 2.8 6.4 7 7-4.2.6-6.4 2.8-7 7-.6-4.2-2.8-6.4-7-7 4.2-.6 6.4-2.8 7-7Z"/>',
 		'home'       => '<path d="m3 11 9-7 9 7"/><path d="M5 10v10h14V10"/>',
 	);
 	if ( ! isset( $paths[ $name ] ) ) {
