@@ -85,19 +85,7 @@ body {
 [hidden] { display: none !important; }
 
 /* پس‌زمینه برداری محیطی: لکه‌های نرم رنگ برند پشت شیشه‌ها، در تمام طول صفحه (بدون حرکت) */
-body::before {
-	content: "";
-	position: absolute;
-	inset: 0;
-	z-index: -1;
-	pointer-events: none;
-	background:
-		radial-gradient(42vmax 34vmax at 6% 6%, rgba(49, 92, 101, .20), transparent 70%),
-		radial-gradient(36vmax 30vmax at 98% 26%, rgba(133, 132, 95, .16), transparent 70%),
-		radial-gradient(36vmax 30vmax at 12% 52%, rgba(214, 184, 140, .16), transparent 70%),
-		radial-gradient(34vmax 28vmax at 92% 74%, rgba(49, 92, 101, .14), transparent 70%),
-		radial-gradient(30vmax 26vmax at 30% 94%, rgba(166, 111, 83, .14), transparent 70%);
-}
+body::before { content: none; }
 
 /* کلاس عمومی شیشه — اجزای دیگر همین الگو را در گروه انتخابگر پایین‌تر می‌گیرند */
 .ab-glass {
@@ -380,7 +368,7 @@ input[type="submit"]:hover, .wp-element-button:hover,
 .ab-brand { display: flex; align-items: center; flex-shrink: 0; }
 .ab-brand__link { display: inline-flex; align-items: center; gap: .55rem; color: var(--ab-ink); text-decoration: none; }
 .ab-brand__mark { width: 46px; height: 46px; border-radius: 50%; }
-.ab-brand__name { margin: 0; font-size: 1.25rem; font-weight: 800; letter-spacing: -.01em; line-height: 1; }
+.ab-brand__name { margin: 0; font-size: 1.25rem; font-weight: 700; letter-spacing: 0; line-height: 1; }
 .ab-brand .custom-logo { max-height: 48px; width: auto; display: block; }
 
 .ab-nav { flex-shrink: 1; min-width: 0; margin-inline-start: .5rem; }
@@ -587,7 +575,7 @@ input[type="submit"]:hover, .wp-element-button:hover,
 	gap: 2rem 3rem;
 	padding-block: .5rem 2.5rem;
 }
-.ab-footer__logo { display: inline-flex; align-items: center; gap: .75rem; font-size: 1.3rem; font-weight: 800; text-decoration: none; }
+.ab-footer__logo { display: inline-flex; align-items: center; gap: .75rem; font-size: 1.3rem; font-weight: 700; text-decoration: none; }
 .ab-footer__logo img { border-radius: 50%; background: var(--ab-cream); }
 .ab-footer__about { margin-top: 1rem; color: #d9d1c0; font-size: .95rem; max-width: 34ch; }
 .ab-footer__title { margin-bottom: 1rem; color: var(--ab-gold); font-size: 1rem; font-weight: 700; }
@@ -623,7 +611,7 @@ input[type="submit"]:hover, .wp-element-button:hover,
 	gap: 1rem;
 	margin-bottom: 1.5rem;
 }
-.arabook-section-title { margin: 0; font-size: clamp(1.35rem, 1.1rem + 1vw, 1.9rem); font-weight: 800; letter-spacing: -.01em; }
+.arabook-section-title { margin: 0; font-size: clamp(1.35rem, 1.1rem + 1vw, 1.9rem); font-weight: 700; letter-spacing: 0; }
 .arabook-section-more {
 	display: inline-flex;
 	align-items: center;
@@ -764,7 +752,7 @@ input[type="submit"]:hover, .wp-element-button:hover,
 	font-weight: 600;
 }
 .arabook-banners--glass .arabook-banner__eyebrow { background: rgba(214, 184, 140, .22); color: #f3e2bf; }
-.arabook-banner__title { margin: 0 0 .5rem; color: inherit; font-size: clamp(1.25rem, 1rem + 1.2vw, 2.1rem); font-weight: 800; line-height: 1.35; }
+.arabook-banner__title { margin: 0 0 .5rem; color: inherit; font-size: clamp(1.25rem, 1rem + 1.2vw, 2.1rem); font-weight: 700; line-height: 1.35; }
 .arabook-banners--count-2 .arabook-banner:nth-child(2) .arabook-banner__title { font-size: clamp(1.2rem, 1rem + .8vw, 1.6rem); }
 @media (max-width: 767.98px) {
 	.arabook-banner { min-height: 300px; border-radius: 22px; }
@@ -876,7 +864,7 @@ input[type="submit"]:hover, .wp-element-button:hover,
 	transition: transform .25s var(--ab-ease), box-shadow .25s var(--ab-ease);
 }
 .woocommerce ul.products li.product a:hover img, .woocommerce ul.products li.product a:focus-visible img {
-	transform: translateY(-6px);
+	transform: translateY(-3px);
 	box-shadow: 0 2px 4px rgba(31, 58, 64, .12), 0 28px 40px -18px rgba(31, 58, 64, .6);
 }
 .woocommerce ul.products li.product .woocommerce-loop-product__title {
@@ -884,7 +872,6 @@ input[type="submit"]:hover, .wp-element-button:hover,
 	-webkit-line-clamp: 2;
 	-webkit-box-orient: vertical;
 	overflow: hidden;
-	min-height: 3em;
 	margin: 0;
 	padding: 0 !important;
 	font-size: 1rem !important;
@@ -1028,7 +1015,7 @@ input[type="submit"]:hover, .wp-element-button:hover,
 .woocommerce div.product div.images .flex-control-thumbs li img { border-radius: 8px; opacity: .65; }
 .woocommerce div.product div.images .flex-control-thumbs li img.flex-active { opacity: 1; outline: 2px solid var(--ab-gold); }
 .woocommerce div.product .woocommerce-product-gallery__trigger { inset-block-start: 1rem; inset-inline-end: 1rem; inset-inline-start: auto; }
-.woocommerce div.product .product_title { margin-bottom: .35rem; font-size: clamp(1.6rem, 1.1rem + 1.8vw, 2.5rem); font-weight: 800; letter-spacing: -.01em; line-height: 1.35; }
+.woocommerce div.product .product_title { margin-bottom: .35rem; font-size: clamp(1.6rem, 1.1rem + 1.8vw, 2.5rem); font-weight: 700; letter-spacing: 0; line-height: 1.35; }
 .arabook-byline { color: var(--ab-ink-soft); margin-bottom: 1rem; }
 .arabook-byline a { font-weight: 600; }
 .arabook-sep { margin-inline: .5rem; color: var(--ab-line-strong); }
@@ -1039,7 +1026,7 @@ input[type="submit"]:hover, .wp-element-button:hover,
 	gap: .25rem .75rem;
 	color: var(--ab-ink);
 	font-size: 1.5rem;
-	font-weight: 800;
+	font-weight: 700;
 }
 .woocommerce div.product p.price ins { color: var(--ab-terra-ink); text-decoration: none; }
 .woocommerce div.product p.price del { order: 2; color: var(--ab-ink-soft); font-size: 1rem; font-weight: 400; opacity: 1; }
@@ -2106,3 +2093,12 @@ input[type="submit"]:hover, .wp-element-button:hover,
 .ab-wc-page #order_review,
 .ab-wc-page .ab-checkout-summary { color: var(--ab-ink); }
 .ab-wc-page #order_review_heading { color: var(--ab-surface); }
+
+/* ۱۶) زبانه‌های محصول در موبایل در یک ردیف و قابل پیمایش */
+@media (max-width: 599px) {
+	.woocommerce div.product .woocommerce-tabs { min-width: 0; max-width: 100%; }
+	.woocommerce div.product .woocommerce-tabs ul.tabs { max-width: 100%; flex-wrap: nowrap; overflow-x: auto; padding: 4px !important; scrollbar-width: none; overscroll-behavior-x: contain; }
+	.woocommerce div.product .woocommerce-tabs ul.tabs::-webkit-scrollbar { display: none; }
+	.woocommerce div.product .woocommerce-tabs ul.tabs li { flex: 0 0 auto; }
+	.woocommerce div.product .woocommerce-tabs ul.tabs li a { padding: .5rem .9rem !important; white-space: nowrap; }
+}

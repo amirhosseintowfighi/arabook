@@ -32,7 +32,20 @@ class Formatting {
 		if ( ! arabook_get_option( 'persian_digits' ) || ( is_admin() && ! wp_doing_ajax() ) || ( defined( 'REST_REQUEST' ) && REST_REQUEST ) ) {
 			return $html;
 		}
-		return arabook_persian_digits_in_html( $html );
+		$html = arabook_persian_digits_in_html( $html );
+		// جداکننده‌های تنظیم‌شده در ووکامرس، میان ارقام فارسی، به «٬» (هزارگان) و «٫» (اعشار) تبدیل می‌شوند.
+		$map = array();
+		if ( function_exists( 'wc_get_price_thousand_separator' ) ) {
+			$map[ wc_get_price_thousand_separator() ] = '٬';
+			$map[ wc_get_price_decimal_separator() ]  = '٫';
+		}
+		foreach ( $map as $from => $to ) {
+			if ( '' === $from || ! in_array( $from, array( ',', '.', '٬', '٫', '،' ), true ) ) {
+				continue;
+			}
+			$html = preg_replace( '/(?<=[۰-۹])' . preg_quote( $from, '/' ) . '(?=[۰-۹])/u', $to, $html );
+		}
+		return $html;
 	}
 
 	/**
