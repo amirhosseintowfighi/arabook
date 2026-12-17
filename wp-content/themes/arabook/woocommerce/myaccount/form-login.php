@@ -27,8 +27,7 @@ do_action( 'woocommerce_before_customer_login_form' ); ?>
 
 <div class="ab-auth__card" id="customer_login" data-ab-tabs="<?php echo esc_attr( $arabook_active ); ?>">
 	<div class="ab-auth__intro">
-		<span class="ab-auth__mark" aria-hidden="true"><?php echo arabook_icon( 'sparkle', 22 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span>
-		<h2 class="ab-auth__title"><?php echo $arabook_otp ? esc_html__( 'ورود یا ثبت‌نام', 'arabook' ) : esc_html__( 'به آرابوک خوش آمدید', 'arabook' ); ?></h2>
+		<h2 class="ab-auth__title"><?php echo $arabook_otp ? esc_html__( 'ورود یا ثبت‌نام', 'arabook' ) : esc_html__( 'ورود به حساب کاربری', 'arabook' ); ?></h2>
 		<p class="ab-auth__lead">
 			<?php
 			if ( $arabook_otp ) {

@@ -202,7 +202,7 @@ input[type="submit"], button[type="submit"]:not(.ab-search__submit),
 	min-height: 46px;
 	padding: .55em 1.4em;
 	border: 1.5px solid var(--ab-cedar);
-	border-radius: 999px;
+	border-radius: 12px;
 	background: var(--ab-cedar);
 	color: var(--ab-surface);
 	font: inherit;
@@ -299,7 +299,7 @@ input[type="submit"]:hover, .wp-element-button:hover,
 	min-height: 44px;
 	padding: 0 .75em;
 	border: 1px solid var(--ab-line) !important;
-	border-radius: 999px;
+	border-radius: 10px;
 	background: var(--ab-surface);
 	color: var(--ab-ink);
 	text-decoration: none;
@@ -348,7 +348,7 @@ input[type="submit"]:hover, .wp-element-button:hover,
 	min-height: var(--ab-header-h);
 	padding-inline: .75rem 1rem;
 	border: 1px solid var(--ab-glass-edge);
-	border-radius: 999px;
+	border-radius: 22px;
 	background: var(--ab-glass-solid);
 	box-shadow: var(--ab-glass-shadow);
 	transition: box-shadow .25s var(--ab-ease), background-color .25s;
@@ -419,7 +419,7 @@ input[type="submit"]:hover, .wp-element-button:hover,
 .ab-search { position: relative; display: flex; }
 .ab-search__input {
 	padding-inline-end: 3.25rem !important;
-	border-radius: 999px !important;
+	border-radius: 12px !important;
 	background: rgba(255, 255, 255, .7);
 	border-color: transparent !important;
 	min-height: 44px;
@@ -434,7 +434,7 @@ input[type="submit"]:hover, .wp-element-button:hover,
 	place-items: center;
 	width: 42px;
 	border: 0;
-	border-radius: 999px;
+	border-radius: 10px;
 	background: var(--ab-cedar);
 	color: var(--ab-surface);
 	cursor: pointer;
@@ -448,7 +448,7 @@ input[type="submit"]:hover, .wp-element-button:hover,
 .ab-menu a {
 	display: block;
 	padding: .45rem .85rem;
-	border-radius: 999px;
+	border-radius: 10px;
 	color: var(--ab-ink);
 	font-weight: 500;
 	text-decoration: none;
@@ -585,7 +585,7 @@ input[type="submit"]:hover, .wp-element-button:hover,
 .ab-footer .arabook-contact { color: #e2dac9; }
 .ab-footer .arabook-contact__label { color: #c8bfac; }
 .ab-footer .arabook-social { margin-top: 1rem; }
-.ab-footer .arabook-social__link { border: 1px solid var(--ab-glass-dark-edge); background: rgba(255, 255, 255, .06); }
+.ab-footer .arabook-social__link { border-radius: 50%; border: 1px solid var(--ab-glass-dark-edge); background: rgba(255, 255, 255, .06); }
 .ab-footer .arabook-social__link:hover { background: rgba(214, 184, 140, .2); }
 .ab-footer .arabook-trust-badge { display: inline-block; padding: .5rem; border-radius: var(--ab-radius-sm); background: #fff; }
 .ab-footer .arabook-admin-hint { color: #e2dac9; }
@@ -644,7 +644,7 @@ input[type="submit"]:hover, .wp-element-button:hover,
 	min-width: 44px;
 	justify-content: center;
 	padding: 0 .75rem;
-	border-radius: 999px;
+	border-radius: 12px;
 	background: rgba(82, 102, 83, .1);
 	color: inherit;
 	text-decoration: none;
@@ -745,7 +745,7 @@ input[type="submit"]:hover, .wp-element-button:hover,
 	display: inline-block;
 	margin-bottom: .6rem;
 	padding: .1rem .75rem;
-	border-radius: 999px;
+	border-radius: 6px;
 	background: rgba(82, 102, 83, .14);
 	color: var(--ab-cedar-dark);
 	font-size: .8rem;
@@ -912,7 +912,7 @@ input[type="submit"]:hover, .wp-element-button:hover,
 	min-height: 0;
 	margin: 0;
 	padding: .15rem .65rem;
-	border-radius: 999px;
+	border-radius: 6px;
 	background: var(--ab-terra-ink);
 	color: #fff;
 	font-size: .75rem;
@@ -923,7 +923,7 @@ input[type="submit"]:hover, .wp-element-button:hover,
 .arabook-badge {
 	display: inline-flex;
 	padding: .1rem .6rem;
-	border-radius: 999px;
+	border-radius: 6px;
 	border: 1px solid rgba(255, 255, 255, .25);
 	background: rgba(20, 40, 44, .72);
 	-webkit-backdrop-filter: blur(8px);
@@ -947,11 +947,11 @@ input[type="submit"]:hover, .wp-element-button:hover,
 	gap: .75rem 1rem;
 	margin-bottom: 1.75rem;
 	padding: .55rem .75rem;
-	border-radius: 999px;
+	border-radius: 16px;
 }
 .ab-shop-toolbar .woocommerce-result-count { margin: 0 !important; float: none !important; color: var(--ab-ink-soft); font-size: .9rem; }
 .ab-shop-toolbar .woocommerce-ordering { margin: 0 0 0 0 !important; margin-inline-start: auto !important; float: none !important; }
-.ab-shop-toolbar .woocommerce-ordering select { min-height: 42px; padding-block: .3em; border-radius: 999px; width: auto; }
+.ab-shop-toolbar .woocommerce-ordering select { min-height: 42px; padding-block: .3em; border-radius: 10px; width: auto; }
 .ab-shop-toolbar .ab-filter-toggle.button { display: none; min-height: 42px; }
 
 /* چیدمان فروشگاه و فیلترها */
@@ -1046,7 +1046,7 @@ input[type="submit"]:hover, .wp-element-button:hover,
 .arabook-sample audio { width: 100%; height: 44px; }
 .woocommerce div.product form.cart { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; margin: 1.5rem 0; }
 .woocommerce div.product form.cart div.quantity { float: none; margin: 0; }
-.woocommerce .quantity .qty { width: 5rem; min-height: 46px; text-align: center; border-radius: 999px; }
+.woocommerce .quantity .qty { width: 5rem; min-height: 46px; text-align: center; border-radius: 12px; }
 .woocommerce div.product form.cart .button { float: none; flex: 1; min-width: 200px; min-height: 50px; font-size: 1.05rem; }
 .woocommerce div.product .stock { font-weight: 600; }
 .woocommerce div.product .stock.in-stock { color: var(--ab-success); }
@@ -1066,7 +1066,7 @@ input[type="submit"]:hover, .wp-element-button:hover,
 }
 .woocommerce div.product .woocommerce-tabs ul.tabs::before, .woocommerce div.product .woocommerce-tabs ul.tabs li::before, .woocommerce div.product .woocommerce-tabs ul.tabs li::after { display: none !important; }
 .woocommerce div.product .woocommerce-tabs ul.tabs li { margin: 0 !important; padding: 0 !important; border: 0 !important; background: transparent !important; border-radius: 0 !important; }
-.woocommerce div.product .woocommerce-tabs ul.tabs li a { display: block; padding: .5rem 1.1rem !important; border-radius: 999px; color: var(--ab-ink-soft) !important; font-weight: 600; }
+.woocommerce div.product .woocommerce-tabs ul.tabs li a { display: block; padding: .5rem 1.1rem !important; border-radius: 10px; color: var(--ab-ink-soft) !important; font-weight: 600; }
 .woocommerce div.product .woocommerce-tabs ul.tabs li a:hover { background: rgba(255, 255, 255, .55); }
 .woocommerce div.product .woocommerce-tabs ul.tabs li.active a { background: var(--ab-night); color: var(--ab-surface) !important; }
 .woocommerce div.product .woocommerce-tabs .panel { margin: 0 0 2rem; padding: clamp(1.1rem, 3vw, 2rem); }
@@ -1331,14 +1331,15 @@ input[type="submit"]:hover, .wp-element-button:hover,
 .ab-elementor-page .elementor > .e-con.arabook-intro-section:last-child,
 .ab-elementor-page .elementor > .e-con.arabook-contact-section:last-child { margin-bottom: 0; }
 @media (min-width: 900px) {
-	.ab-elementor-page .elementor > .e-con.arabook-intro-section,
-	.ab-elementor-page .elementor > .e-con.arabook-contact-section {
+	/* تصویر فقط در بخش معرفی؛ بخش تماس تصویر تکراری نمی‌گیرد و اطلاعات در دو ستون می‌نشیند */
+	.ab-elementor-page .elementor > .e-con.arabook-intro-section {
 		padding-inline-end: calc(220px + 5rem);
 		background-image: url("../images/constellation-book.svg");
 		background-repeat: no-repeat;
 		background-position: left 3rem center;
 		background-size: 220px auto;
 	}
+	.arabook-contact-section .arabook-contact { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 2rem; }
 }
 
 .ab-elementor-page .elementor > .e-con:last-child .elementor-widget-container > :last-child,
@@ -1441,9 +1442,9 @@ input[type="submit"]:hover, .wp-element-button:hover,
 	}
 }
 
-/* تصویر برداری کتاب و صورت فلکی در گوشه پنل‌های معرفی و تماس (فقط صفحه‌های پهن، تا با متن هم‌پوشانی نکند) */
+/* تصویر برداری کتاب و صورت فلکی فقط در گوشه پنل معرفی (فقط صفحه‌های پهن، تا با متن هم‌پوشانی نکند) */
 @media (min-width: 900px) {
-	.arabook-intro-section, .arabook-contact-section {
+	.arabook-intro-section {
 		background-image: url("../images/constellation-book.svg");
 		background-repeat: no-repeat;
 		background-position: left 3rem center;
@@ -1568,16 +1569,6 @@ input[type="submit"]:hover, .wp-element-button:hover,
 }
 
 .ab-auth__intro { text-align: center; margin-bottom: 1.25rem; }
-.ab-auth__mark {
-	display: inline-grid;
-	place-items: center;
-	width: 48px;
-	height: 48px;
-	margin-bottom: .6rem;
-	border-radius: 16px;
-	background: var(--ab-night);
-	color: var(--ab-gold);
-}
 .ab-auth__title { margin: 0; font-size: 1.4rem; line-height: 1.5; }
 .ab-auth__lead { margin: .3rem 0 0; color: var(--ab-ink-soft); font-size: .92rem; line-height: 1.8; }
 
@@ -1587,14 +1578,14 @@ input[type="submit"]:hover, .wp-element-button:hover,
 	gap: 4px;
 	margin-bottom: 1.25rem;
 	padding: 4px;
-	border-radius: 999px;
+	border-radius: 14px;
 	background: rgba(64, 63, 56, .08);
 }
 .ab-auth__tabs[hidden] { display: none; }
 .ab-auth__tab {
 	min-height: 40px;
 	border: 0;
-	border-radius: 999px;
+	border-radius: 10px;
 	background: transparent;
 	color: var(--ab-ink-soft);
 	font: inherit;
@@ -1754,7 +1745,7 @@ input[type="submit"]:hover, .wp-element-button:hover,
 	gap: .6rem;
 	min-height: 48px;
 	border: 1px solid rgba(64, 63, 56, .18);
-	border-radius: 999px;
+	border-radius: 12px;
 	background: rgba(255, 255, 255, .9);
 	color: var(--ab-ink);
 	font-weight: 600;
@@ -1794,7 +1785,7 @@ input[type="submit"]:hover, .wp-element-button:hover,
 	padding: clamp(1rem, 3vw, 2.25rem);
 	border-radius: 28px;
 	background:
-		url("../images/scene-night.svg") 50% 100% / 100% auto no-repeat,
+		url("../images/scene-hills.svg") 50% 100% / 100% auto no-repeat,
 		linear-gradient(180deg, #1a3136 0%, #22424a 55%, #2d4a48 100%);
 	box-shadow: var(--ab-shadow-lg);
 	color: var(--ab-surface);
@@ -1807,9 +1798,7 @@ input[type="submit"]:hover, .wp-element-button:hover,
 	z-index: -1;
 	border-radius: inherit;
 	pointer-events: none;
-	background:
-		radial-gradient(26rem 20rem at 78% 12%, rgba(214, 184, 140, .32), transparent 70%),
-		radial-gradient(24rem 18rem at 18% 70%, rgba(166, 111, 83, .3), transparent 70%);
+	background: none;
 }
 .ab-wc-page .ab-entry__content > .woocommerce::after { content: none; display: none !important; }
 .ab-wc-page .ab-entry__content { margin-bottom: 0; }
@@ -1902,7 +1891,7 @@ input[type="submit"]:hover, .wp-element-button:hover,
 	max-width: 46rem;
 	list-style: none;
 	border: 1px solid var(--ab-glass-dark-edge);
-	border-radius: 999px;
+	border-radius: 18px;
 	background: rgba(12, 28, 32, .45);
 	counter-reset: none;
 }
@@ -2102,3 +2091,56 @@ input[type="submit"]:hover, .wp-element-button:hover,
 	.woocommerce div.product .woocommerce-tabs ul.tabs li { flex: 0 0 auto; }
 	.woocommerce div.product .woocommerce-tabs ul.tabs li a { padding: .5rem .9rem !important; white-space: nowrap; }
 }
+
+/* ۱۷) کمتر قالبی: دسته‌ها مثل عطف کتاب، پیوند «مشاهده همه» ساده
+ * هر دسته یک عطف رنگی با دو نوار طلایی (مثل عطف کتاب‌های قدیمی) در لبه آغازین کارت دارد؛
+ * به‌جای دایره‌های یکسان با یک آیکون تکراری.
+ */
+.arabook-categories__grid { gap: .75rem; }
+@media (min-width: 1024px) { .arabook-categories__grid { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); } }
+.arabook-categories__link {
+	--ab-spine: var(--ab-night);
+	position: relative;
+	flex-direction: column;
+	align-items: flex-start;
+	justify-content: center;
+	gap: .15rem;
+	min-height: 5.5rem;
+	padding: 1rem 1.25rem;
+	padding-inline-start: calc(1.25rem + 26px);
+	text-align: start;
+}
+.arabook-categories__link::before {
+	content: "";
+	position: absolute;
+	inset-block: 12px;
+	inset-inline-start: 14px;
+	width: 16px;
+	border-radius: 3px 2px 2px 3px;
+	box-shadow: inset -2px 0 0 rgba(0, 0, 0, .12), 0 2px 4px -1px rgba(31, 58, 64, .35);
+	background:
+		linear-gradient(180deg, transparent 14%, rgba(214, 184, 140, .9) 14%, rgba(214, 184, 140, .9) 16%, transparent 16%, transparent 84%, rgba(214, 184, 140, .9) 84%, rgba(214, 184, 140, .9) 86%, transparent 86%),
+		var(--ab-spine);
+}
+.arabook-categories__item:nth-child(4n+2) .arabook-categories__link { --ab-spine: var(--ab-cedar-dark); }
+.arabook-categories__item:nth-child(4n+3) .arabook-categories__link { --ab-spine: var(--ab-terra-ink); }
+.arabook-categories__item:nth-child(4n+4) .arabook-categories__link { --ab-spine: var(--ab-olive-ink); }
+.arabook-categories__link:hover { transform: none; }
+.arabook-categories__link:hover::before { filter: brightness(1.12); }
+.arabook-categories__media:has(.arabook-categories__placeholder) { display: none; }
+.arabook-categories__media { width: 56px; height: 56px; margin: 0 0 .35rem; border-radius: 8px; box-shadow: none; background: var(--ab-cream); }
+.arabook-categories__name { font-size: 1.05rem; font-weight: 600; }
+.arabook-categories__count { font-size: .85rem; }
+
+.arabook-section-more {
+	padding: .25rem 0;
+	border: 0;
+	border-radius: 0;
+	background: none;
+	color: var(--ab-petrol);
+	font-weight: 500;
+	text-decoration: underline;
+	text-decoration-color: rgba(49, 92, 101, .35);
+	text-underline-offset: .35em;
+}
+.arabook-section-more:hover { background: none; color: var(--ab-petrol-dark); text-decoration-color: currentColor; }
