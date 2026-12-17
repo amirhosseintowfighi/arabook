@@ -349,3 +349,22 @@ function arabook_checkout_step_data() {
 	);
 }
 add_action( 'wp_enqueue_scripts', 'arabook_checkout_step_data', 20 );
+
+/**
+ * دسته پیش‌فرض ووکامرس («دسته‌بندی نشده») در ابزارک فیلتر دسته‌ها نمایش داده نشود؛
+ * برای خریدار معنایی ندارد.
+ *
+ * @param array $args آرگومان‌های فهرست دسته‌ها.
+ * @return array
+ */
+function arabook_hide_default_product_cat( $args ) {
+	$default = absint( get_option( 'default_product_cat', 0 ) );
+	if ( $default ) {
+		$exclude         = isset( $args['exclude'] ) ? wp_parse_id_list( $args['exclude'] ) : array();
+		$exclude[]       = $default;
+		$args['exclude'] = array_unique( $exclude );
+	}
+	return $args;
+}
+add_filter( 'woocommerce_product_categories_widget_args', 'arabook_hide_default_product_cat' );
+add_filter( 'woocommerce_product_categories_widget_dropdown_args', 'arabook_hide_default_product_cat' );
