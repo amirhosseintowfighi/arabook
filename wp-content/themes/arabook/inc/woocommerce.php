@@ -368,3 +368,18 @@ function arabook_hide_default_product_cat( $args ) {
 }
 add_filter( 'woocommerce_product_categories_widget_args', 'arabook_hide_default_product_cat' );
 add_filter( 'woocommerce_product_categories_widget_dropdown_args', 'arabook_hide_default_product_cat' );
+
+/**
+ * برچسب تخفیف بدون علامت تعجب.
+ *
+ * @param string $html HTML برچسب.
+ * @return string
+ */
+function arabook_sale_flash( $html ) {
+	return '<span class="onsale">' . esc_html__( 'تخفیف', 'arabook' ) . '</span>';
+}
+add_filter( 'woocommerce_sale_flash', 'arabook_sale_flash' );
+
+// عنوان زبانه همان نام زبانه است؛ تکرار آن داخل کادر حذف می‌شود.
+add_filter( 'woocommerce_product_description_heading', '__return_empty_string' );
+add_filter( 'woocommerce_product_additional_information_heading', '__return_empty_string' );
