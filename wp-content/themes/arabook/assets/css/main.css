@@ -93,8 +93,8 @@ body::before {
 	pointer-events: none;
 	background:
 		radial-gradient(42vmax 34vmax at 6% 6%, rgba(49, 92, 101, .20), transparent 70%),
-		radial-gradient(36vmax 30vmax at 98% 26%, rgba(133, 132, 95, .26), transparent 70%),
-		radial-gradient(36vmax 30vmax at 12% 52%, rgba(214, 184, 140, .36), transparent 70%),
+		radial-gradient(36vmax 30vmax at 98% 26%, rgba(133, 132, 95, .16), transparent 70%),
+		radial-gradient(36vmax 30vmax at 12% 52%, rgba(214, 184, 140, .16), transparent 70%),
 		radial-gradient(34vmax 28vmax at 92% 74%, rgba(49, 92, 101, .14), transparent 70%),
 		radial-gradient(30vmax 26vmax at 30% 94%, rgba(166, 111, 83, .14), transparent 70%);
 }
@@ -942,7 +942,7 @@ input[type="submit"]:hover, .wp-element-button:hover,
 	-webkit-backdrop-filter: blur(8px);
 	backdrop-filter: blur(8px);
 	color: #fff;
-	font-size: .72rem;
+	font-size: .75rem;
 	font-weight: 600;
 	line-height: 1.8;
 }
@@ -1561,6 +1561,7 @@ input[type="submit"]:hover, .wp-element-button:hover,
 	border-radius: 24px;
 	background: rgba(251, 248, 242, .9);
 	box-shadow: 0 1px 0 rgba(255, 255, 255, .8) inset, 0 30px 60px -24px rgba(10, 24, 28, .6);
+	color: var(--ab-ink);
 }
 @supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
 	.ab-auth__card,
@@ -1789,8 +1790,8 @@ input[type="submit"]:hover, .wp-element-button:hover,
 	list-style: none;
 }
 .ab-auth__more > summary::-webkit-details-marker { display: none; }
-.ab-auth__more > summary::after { content: "›"; transform: rotate(90deg); transition: transform .2s; }
-.ab-auth__more[open] > summary::after { transform: rotate(-90deg); }
+.ab-auth__more > summary::after { content: "›"; display: inline-block; line-height: 1; transform: rotate(-90deg); transition: transform .2s; }
+.ab-auth__more[open] > summary::after { transform: rotate(90deg); }
 .ab-auth__more[open] > summary { margin-bottom: 1rem; }
 
 /* ۱۴) شیشه در همه صفحه‌ها ------------------------------------------------
@@ -1837,12 +1838,12 @@ input[type="submit"]:hover, .wp-element-button:hover,
 .ab-glass-light,
 .ab-wc-page .woocommerce table.shop_table,
 .ab-wc-page .woocommerce .cart-collaterals .cart_totals,
-.ab-wc-page .woocommerce-checkout form.checkout #customer_details,
-.ab-wc-page .woocommerce-checkout #payment,
+.ab-wc-page form.checkout #customer_details,
+.ab-wc-page #payment,
 .ab-wc-page .woocommerce-message, .ab-wc-page .woocommerce-info, .ab-wc-page .woocommerce-error,
 .ab-wc-page .woocommerce-MyAccount-navigation ul,
 .ab-wc-page .woocommerce-MyAccount-content,
-.ab-wc-page .woocommerce-account .woocommerce-Address,
+.ab-wc-page .woocommerce-Address,
 .ab-wc-page .woocommerce form.checkout_coupon,
 .ab-wc-page .woocommerce form.login:not(.ab-auth__card form),
 .ab-wc-page .woocommerce ul.order_details,
@@ -1857,24 +1858,24 @@ input[type="submit"]:hover, .wp-element-button:hover,
 	.ab-glass-light,
 	.ab-wc-page .woocommerce table.shop_table,
 	.ab-wc-page .woocommerce .cart-collaterals .cart_totals,
-	.ab-wc-page .woocommerce-checkout form.checkout #customer_details,
-	.ab-wc-page .woocommerce-checkout #payment,
+	.ab-wc-page form.checkout #customer_details,
+	.ab-wc-page #payment,
 	.ab-wc-page .woocommerce-message, .ab-wc-page .woocommerce-info, .ab-wc-page .woocommerce-error,
 	.ab-wc-page .woocommerce-MyAccount-navigation ul,
 	.ab-wc-page .woocommerce-MyAccount-content,
-	.ab-wc-page .woocommerce-account .woocommerce-Address,
+	.ab-wc-page .woocommerce-Address,
 	.ab-wc-page .woocommerce form.checkout_coupon,
 	.ab-wc-page .woocommerce ul.order_details,
 	.ab-wc-page .woocommerce-customer-details address,
 	.ab-checkout-summary {
-		background: rgba(251, 248, 242, .8) !important;
+		background: rgba(251, 248, 242, .88) !important;
 		-webkit-backdrop-filter: blur(18px) saturate(150%);
 		backdrop-filter: blur(18px) saturate(150%);
 	}
 }
 /* جدول جمع کل داخل کادر خودش کادر دوم نگیرد */
 .ab-wc-page .woocommerce .cart-collaterals .cart_totals table.shop_table,
-.ab-wc-page .woocommerce-checkout #order_review table.shop_table + #payment table,
+.ab-wc-page #order_review table.shop_table + #payment table,
 .ab-wc-page .woocommerce-MyAccount-content table.shop_table,
 .ab-wc-page .woocommerce-order-details table.shop_table + table { box-shadow: none !important; }
 .ab-wc-page .woocommerce .cart-collaterals .cart_totals table.shop_table { border: 0 !important; background: transparent !important; -webkit-backdrop-filter: none; backdrop-filter: none; }
@@ -1948,7 +1949,7 @@ input[type="submit"]:hover, .wp-element-button:hover,
 .ab-steps__item.is-current .ab-steps__dot { border-color: #fff; background: #fff; color: var(--ab-night); box-shadow: 0 0 0 4px rgba(255, 255, 255, .15); }
 @media (max-width: 600px) {
 	.ab-steps { border-radius: 22px; padding: .6rem .3rem; }
-	.ab-steps__item { flex-direction: column; gap: .3rem; font-size: .72rem; white-space: normal; text-align: center; line-height: 1.4; }
+	.ab-steps__item { flex-direction: column; gap: .3rem; font-size: .75rem; white-space: normal; text-align: center; line-height: 1.4; }
 	.ab-steps__item + .ab-steps__item::before { top: 1.05rem; }
 }
 
@@ -2093,3 +2094,15 @@ input[type="submit"]:hover, .wp-element-button:hover,
 }
 .ab-wc-page .woocommerce-MyAccount-navigation li a { color: var(--ab-ink) !important; }
 .ab-wc-page .woocommerce-MyAccount-navigation li.is-active a { color: var(--ab-surface) !important; }
+
+/* ۱۵) بازبینی طراحی: چک‌باکس‌ها و رنگ متن داخل کادرهای شیشه روشن */
+.woocommerce form .form-row input[type="checkbox"],
+.woocommerce form .form-row input[type="radio"],
+.woocommerce-checkout #payment input[type="radio"],
+.woocommerce input.woocommerce-form__input-checkbox { width: 18px; height: 18px; margin: 0; vertical-align: middle; accent-color: var(--ab-cedar); }
+.woocommerce form .form-row label.checkbox,
+.woocommerce form .form-row .woocommerce-form__label-for-checkbox { display: inline-flex; align-items: center; gap: .5rem; min-height: 24px; cursor: pointer; }
+.ab-wc-page form.checkout #customer_details,
+.ab-wc-page #order_review,
+.ab-wc-page .ab-checkout-summary { color: var(--ab-ink); }
+.ab-wc-page #order_review_heading { color: var(--ab-surface); }
